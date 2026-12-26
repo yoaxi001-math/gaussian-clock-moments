@@ -1,0 +1,157 @@
+\section{Smooth fields and fractional regularity}\label{sec:scales}
+Let $P_i$ be the orthonormal shifted Legendre polynomials on $[0,1]$,
+with positive leading coefficients. Write $Q_k$ for projection off
+$P_0,\ldots,P_{k-1}$. Define
+\begin{equation}\label{jet}
+ b_i=\int_0^1 u^iP_i(u)\dd u,\qquad
+ G_k=\left[\frac{b_i b_j}{i!j!}\E Z^{(i)}(0)Z^{(j)}(0)\right]_{i,j<k},
+ \qquad c_k=\det G_k,\quad c_0=1.
+\end{equation}
+Only mean-square derivatives are used. If $\mu_{2k-2}=\int\omega^{2k-2}
+\mu(\dd\omega)$ is finite and $k\le N$, then $G_k$ is positive definite.
+Indeed its quadratic form is the squared spectral norm of a polynomial
+in $i\omega$ of degree at most $k-1$. Here and below, moment statements
+are restricted to the finite regime of Lemma~\ref{lem:trans}.
+
+\begin{theorem}[Smooth case]\label{th:smooth}
+Suppose all spectral moments are finite. If $0\le k<N$ and
+$\alpha k^2<p<\alpha(k+1)^2$, put $b=(p-\alpha k^2)/(2k+1)$.
+Then
+\begin{equation}\label{interior}
+ F_p(s)\sim \frac{p}{2k+1} c_k^{b-\alpha} c_{k+1}^{-b}
+ \Beta(b,\alpha-b)s^{-\alpha k-b},
+\end{equation}
+where $\Beta$ is the beta function. At $p=\alpha k^2$, $1\le k\le N$,
+\begin{equation}\label{edge}
+ F_p(s)\sim p c_k^{-\alpha}
+ \left(\frac1{2k-1}-\frac{\one_{\{k<N\}}}{2k+1}\right)
+ s^{-\alpha k}\log s .
+\end{equation}
+For $N<\infty$, $T<\infty$ and $p>\alpha N^2$,
+\begin{equation}\label{saturated}
+ F_p(s)\sim p s^{-\alpha N}\int_0^T t^{p-1}e_N(t)^{-\alpha}\dd t .
+\end{equation}
+In each case \eqref{taub} gives the inverse moment.
+\end{theorem}
+
+\begin{proof}
+For $1\le j\le N$ we first show
+\begin{equation}\label{ej}
+ e_j(t)\sim c_j t^{j^2}\qquad (t\downarrow0).
+\end{equation}
+Use the ordinary Fredholm minors on the time interval. The determinant
+of $[R(t(u_a-u_b))]$ is the squared exterior norm of the $j$ vectors
+$Z(tu_a)$ in the Hilbert space of square-integrable random variables.
+Expand each through degree $j-1$ in mean square, with uniform remainder
+$o(t^{j-1})$ on $[0,1]$. This follows by dominated convergence in the
+spectral representation. By alternation the lowest power in the exterior
+product is $t^{j(j-1)/2}$, with coefficient
+$\det[u_a^i]_{a=1,\ldots,j;\,0\le i<j}$ times the exterior product of
+$Z^{(i)}(0)/i!$. Terms containing $l$ remainders have order
+$o(t^{l(j-1)+(j-l)(j-l-1)/2})$, which suffices. The integral of the
+squared Vandermonde over the unit cube divided by $j!$ equals the Gram
+determinant of the monomials, namely $\prod_{i<j} b_i^2$.
+The change of interval supplies $t^j$ and proves \eqref{ej}.
+
+The ratios $e_{j+1}/e_j$ decrease with $j$ by Newton's inequalities,
+first for finite truncations and then by monotone convergence. If
+$J<N$ and $st^{2J+1}\to0$, the terms beyond $J$ are thus bounded
+by $s^J e_J$ times a geometric tail tending to zero. At
+$t=s^{-1/(2k+1)}v$ and fixed $v>0$ the terms $k,k+1$ dominate,
+so $D/(s^kt^{k^2})\to c_k+c_{k+1}v^{2k+1}$. For $t<t_0$ the same
+two terms bound this ratio below by a positive multiple of
+$1+v^{2k+1}$. After the change of variables the integrable majorant is
+a constant times $v^{p-1-\alpha k^2}(1+v^{2k+1})^{-\alpha}$.
+Integration gives \eqref{interior}.
+
+At a critical order use $t=s^{-u}$ on $0<t<t_0<1$. Dividing the
+integral by $p s^{-\alpha k}\log s$ leaves
+$[D/(s^kt^{k^2})]^{-\alpha}\dd u$. This integrand tends to $c_k^{-\alpha}$
+between the two endpoints in \eqref{edge} and to zero outside,
+apart from the endpoints. Use terms $k-1,k,k+1$ when available for
+the lower bounds, and the geometric estimate for the upper tail.
+The term $k$ gives a uniform bound, and for $u>2$ the term $k-1$
+gives exponential decay in $u$ uniformly for $s\ge e$. This proves
+\eqref{edge}. For \eqref{saturated} use $D\ge s^Ne_N$ on the whole
+interval and apply dominated convergence.
+
+For clarity, the discarded part $t\ge t_0$ is negligible in the first
+two cases. For finite $T$ use \eqref{large} with $j=k+1$ when available
+and $j=k$ at the last critical order. For infinite $T$ choose also
+$\alpha j>p$, which is possible under the finiteness condition.
+\end{proof}
+
+\subsection{A fractional last scale}
+Assume $r-1<\nu<r$, $r\ge1$ an integer, $\mu_{2r-2}<\infty$, and
+\begin{equation}\label{frac}
+ R(h)=\sum_{j<r}\frac{(-1)^j\mu_{2j}h^{2j}}{(2j)!}
+       +(-1)^r C |h|^{2\nu}+o(|h|^{2\nu}),\qquad C>0.
+\end{equation}
+The indices in polynomial sums start at zero. This includes the
+noninteger Mat\'ern family \cite{anderes}. Put $m=2\nu+1$ and
+$B=Q_r[(-1)^r C |u-v|^{2\nu}]Q_r$, where brackets denote the
+integral operator on the unit interval. A nonpolynomial remainder
+in \eqref{frac} excludes finite spectral support.
+
+\begin{theorem}[Fractional case]\label{th:frac}
+Below $p=\alpha r^2$ the smooth formulas hold without a rank cutoff.
+At equality use \eqref{edge} with the second reciprocal replaced by
+$1/m$. Above it, set $b=(p-\alpha r^2)/m$. Then
+\begin{equation}\label{fractionalresult}
+ F_p(s)\sim p c_r^{-\alpha} s^{-\alpha r-b}
+ \int_0^\infty v^{mb-1}\det(I+v^mB)^{-\alpha}\dd v .
+\end{equation}
+Again \eqref{taub} applies.
+\end{theorem}
+
+\begin{proof}
+Transfer $K_t$ unitarily to $[0,1]$, giving kernel $tR(t(u-v))$,
+and keep its name. Let $H_t$ act by $t^{i+1/2}$ on $P_i$, $0\le i<r$,
+and by $t^{m/2}$ on $\rg Q_r$. We claim
+\begin{equation}\label{norm}
+ H_t^{-1} K_t H_t^{-1}\ \longrightarrow\ G_r\oplus B
+ \quad\text{in trace norm}.
+\end{equation}
+The polynomial block follows by Taylor expansion in mean square and
+orthogonality. For a mixed entry of degree $i$ against $\rg Q_r$,
+a surviving polynomial kernel must have total degree at least $i+r$.
+The normalized contribution is $O(t^{r-\nu})$ or smaller, and the
+remainder contributes $O(t^{\nu-i})$. These bounds hold in row norm
+and there are only finitely many rows. In the last block the polynomials
+vanish and the projected kernels converge uniformly. Positivity and
+continuity identify the traces by the diagonal integrals. To see that
+this implies trace norm convergence, compress to a finite-rank subspace
+capturing all but an arbitrarily small trace of the limit. The traces
+outside this subspace are then small for the approximants as well.
+The off-diagonal trace norms are bounded by the geometric mean of the
+two diagonal traces by factoring through the positive square root.
+
+The operator $B$ is strictly positive on $\rg Q_r$. Indeed
+$(-1)^r|h|^{2\nu}$ is a positive multiple of the integral of
+$\cos(\omega h)$ minus its Taylor polynomial through degree $2r-2$
+against $\omega^{-1-2\nu}\dd\omega$ on the positive half-line.
+Scaling gives the power, and the sign follows by twice integrating
+the previous cosine remainder, starting from $1-\cos z\ge0$.
+The subtractions disappear in the projected form, leaving a positive
+multiple of $\int_0^\infty|\widehat f(\omega)|^2\omega^{-1-2\nu}\dd\omega$
+for real $f\in\rg Q_r$, with $f$ extended by zero. This proves the claim.
+
+For any fixed integer $j\ge0$, compress \eqref{norm} to the polynomial
+space and $j$ eigenvectors of $B$. This gives, by the min--max principle,
+\begin{equation}\label{bound}
+ D(s,t)\ge C_j\prod_{i<r}(1+st^{2i+1})(1+st^m)^j
+ \qquad (0<t<t_j)
+\end{equation}
+for suitable positive $C_j,t_j$. At $t=s^{-1/m}v$,
+$D/(s^r t^{r^2})\to c_r\det(I+v^mB)$. Indeed multiply $I+sK_t$
+on both sides by $(st^{2i+1})^{-1/2}$ on each of the first $r$
+modes, acting as identity elsewhere. The resulting operator converges
+in identity plus trace norm by \eqref{norm}, so its determinant
+converges. The same operation on just the first $k$ modes at
+$t=s^{-1/(2k+1)}v$, $k<r$, yields determinant
+$c_k+c_{k+1}v^{2k+1}$ by expansion in the last active row.
+At the critical orders $t=s^{-u}$ selects exactly the region in
+which those $k$ modes diverge and the rest vanish. The preceding
+domination arguments now follow from \eqref{bound}, with $j>b/\alpha$
+for \eqref{fractionalresult}. Lemma~\ref{lem:trans} controls long windows.
+\end{proof}

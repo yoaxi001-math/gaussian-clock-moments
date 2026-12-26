@@ -1,0 +1,262 @@
+\section{Examples and numerical checks}\label{sec:num}
+The computations below test constants and cancellations. They play
+no role in the existence of the crossings. We use dimensionless time
+and $T=1$. Large values of $\log s$ are numerical coordinates and
+do not represent accessible laboratory intensities.
+
+\subsection{An exact optical check}
+For $R(h)=e^{-|h|}$ the known Lorentzian result for two quadratures
+(\cite{morales}, Eq.~(15), in our time units) gives
+\[
+ D(s,t)=e^{-t}\left[\cosh(\gamma t)+
+       \frac{1+s}{\gamma}\sinh(\gamma t)\right],\qquad
+ \gamma=\sqrt{1+2s}.
+\]
+The determinant is independent of $d$. Setting $u=\gamma t$ and
+using $D\ge e^{-T}(1+s)\sinh(u)/\gamma$ at fixed finite $T$, we get
+for $p>\alpha$ by dominated convergence
+\[
+ F_p(s)\sim p\,2^{(\alpha-p)/2}s^{-(p+\alpha)/2}
+      \int_0^\infty u^{p-1}(\sinh u)^{-\alpha}\dd u .
+\]
+In particular $F_2(s)\sim \pi^2 s^{-3/2}/(2\sqrt{2})$ at $d=2$,
+by summing the odd exponential series for $1/\sinh u$. This checks
+the fractional case $r=1,\nu=1/2$. The short-time approximation
+$L(s,t)\simeq(1+st)^{-1}$ for two quadratures
+(\cite{morales}, Eq.~(22)) is accurate at $t=O(1/s)$ but misses
+the scale $t=O(s^{-1/2})$ that sets this second moment.
+
+\subsection{Successive critical orders}
+The field with $R(h)=\cos^4 h$ has five spectral atoms. Expanding
+$(\cos u\cos v+\sin u\sin v)^4$ gives a rank-five feature map.
+Its first nonzero Taylor coefficients and the squared norms of
+the monic orthogonal polynomials give
+\[
+ c_k=\prod_{j=0}^{k-1}
+ \frac{\binom4j}{(2j+1)\binom{2j}j^2},\qquad k\le5 .
+\]
+We formed the feature Gram matrix after dividing feature $j$ by
+$t^j$, retaining the diagonal powers in logarithmic form, and
+integrated over $\log t$. For $d=2$, the secant slopes of
+$s^{\alpha k}F_{\alpha k^2}(s)$ against $\log s$ between 400 and
+800 were $46.28571429$ and $32000.0000$ for $k=3,4$, respectively.
+Equation \eqref{edge} gives $324/7$ and $32000$. At $p=20$ the
+measured coefficient was $5.1775151\times10^7$, consistent with
+\eqref{interior}. This example tests very high orders in the capped
+problem. For the uncapped field all three of these moments diverge.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/scales.pdf}
+\caption{Power exponents and a logarithmic correction for $d=2$.
+Panel A shows $\zeta$ in $F_p=s^{-\zeta+o(1)}$. Coincident segments
+are drawn once. The smooth curve assumes infinite rank. The logarithmic
+case has $n=1$ and overlaps the smooth curve through $p=4$ in power,
+although logarithmic factors differ already for $1<p<4$.
+Panel B shows $S s^2 F_4(s)/12-\log S$ for \eqref{testkernel},
+with $S=\log s$. The dashed horizontal line comes from the projected
+operator alone.}
+\label{fig:scale}
+\end{figure}
+
+\subsection{An integer endpoint with a tractable projection}
+Take $d=2$ and
+\begin{equation}\label{testkernel}
+ R(h)=1-h^2\log(1+h^{-2})=\int_0^1\frac{q}{q+h^2}\dd q,
+ \qquad R(0)=1 .
+\end{equation}
+This positive mixture of Cauchy covariances has $n=1$, $C=2$,
+$a=1/3$ and $A_0=1/9$. The critical order is four and $H=12$.
+The inverse prefactor is six. The offset can be computed independently
+of $F_4$ via
+\[
+ \cst=\log A_0-\gamE-\psi(\alpha)+
+ \int_0^\infty[h(y)-\one_{\{y<1\}}]\frac{\dd y}{y}.
+\]
+This follows from \eqref{split} at $r=0$. For this kernel
+$\Tr B=1/9$ by subtracting the first two polynomial diagonals.
+Using the Legendre matrix $L$ of $\log|u-v|$ \cite{sadov} and the
+multiplication matrix $X$ of $u-1/2$, the unprojected matrix is
+$2(X^2L+LX^2-2XLX)$. Let $B_j$ be its compression to degrees
+$2,\ldots,j+1$. Define $h_j,\cst_j$ by replacing $B$ by $B_j$.
+Interlacing and $\log(1+x)\le x$ give
+\[
+ 0\le \cst_j-\cst\le
+ \alpha(\Tr B-\Tr B_j)\int_0^\infty h_j(y)\dd y,\qquad \alpha j>1 .
+\]
+Indeed the log determinant difference is bounded by $y$ times the
+trace deficit. At $j=512$ the numerically evaluated truncation bounds
+give approximately $[-0.3739995,-0.3739823]$. This interval does not
+include certified floating-point or quadrature errors.
+
+For comparison we integrated the full kernel using 124 Gauss--Legendre
+nodes in space, extracting the constant and linear directions before
+forming the determinant. We used 12 nodes on each interval of width
+two in $-100\le\log(st^3)\le12$. For $S=10^3,10^6,10^8$ the offsets
+were $-0.376195,-0.374045,-0.373996$ (Fig.~\ref{fig:scale}).
+A separate Legendre calculation retaining the expansion through
+$h^2$ and using Fourier-series inversion \cite{abate} of the Laplace transform
+on a vertical line gave offsets $-0.373990$ for both normalized
+moments at $S=10^8$. The omitted covariance term is bounded in
+absolute value by $|h|^4$ at each separation. These checks support
+the limiting constant and illustrate the slow approach to the limit.
+
+\subsection{Ordered Mat\'ern and Gaussian covariances}
+For $1<\nu<2$, let $U\sim\mathrm{Gamma}(\nu,1)$ and consider
+\[
+ R_G(h)=e^{-h^2/2},\qquad R_M(h)=\E\exp[-(\nu-1)h^2/(2U)] .
+\]
+The latter is a Mat\'ern covariance in matched time units.
+Strict Jensen inequality and $\E[(\nu-1)/U]=1$ give \eqref{ordered}.
+Subtract $1-z/U$ inside the expectation, where $z=(\nu-1)h^2/2$.
+Substitution of $y=z/U$ and dominated convergence give the remainder
+$z^\nu\Gamma(-\nu)/\Gamma(\nu)$ to leading order, since
+$\int_0^\infty(e^{-y}-1+y)y^{-1-\nu}\dd y=\Gamma(-\nu)$ by two
+integrations by parts. Thus $m=2\nu+1$. For $\nu=1.1$, $d=2$
+and $p=0.1$, one has $p_c\simeq0.61818$. The high-flux sign is
+negative. This excludes a universal positive high-flux sign at all
+positive orders, without excluding crossings at intermediate flux.
+
+For $\nu=3/2$ we have $R_M=(1+|h|)e^{-|h|}$, $m=4$, $C=1/3$.
+When $d=2$, $p_c=-2/3$ and all positive orders satisfy the crossing
+criterion on every finite window. For example, at $p=4$ the
+coefficients of $s^{-2}\log s$ are $6.4$ and $4$ for $G$ and $M$.
+At $p=2$ both leading moments agree and \eqref{diff} predicts a
+difference of order $s^{-3/2}$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/crossings.pdf}
+\caption{Order reversals for $d=2$, $p=2$ and $\nu=3/2$. To display
+the excess for the larger covariance, the plots use $M$ minus $G$,
+opposite to the theorem's subtraction. The vertical coordinates are
+$-s^{4/3}\Delta F$ (A), $-10^6\Delta M$ (B) and $-10^3\Delta M$ (C).
+The multiplier in A is a display scale. The horizontal axes use
+$s$ on a logarithmic scale, $10^3 x$ and $x$, respectively.
+Markers indicate numerical zeros.}
+\label{fig:cross}
+\end{figure}
+
+For Fig.~\ref{fig:cross} we used Gauss--Legendre quadrature for both
+the covariance operator and $\log t$, with $j$ nodes in space and
+$j$ nodes per decade over $10^{-6}\le t\le1$. The omitted interval
+contributes at most $10^{-12}$ per moment. For $\alpha=1$ the
+discretized law is a sum of independent weighted exponentials.
+For distinct retained eigenvalues, shifting the inverse transform
+of $1/(zD(z,t))$ to $\Re z=-q$ gives the survival probability as
+\[
+ \sum_{\lambda_i>1/q}e^{-x/\lambda_i}
+        \prod_{k\ne i}(1-\lambda_k/\lambda_i)^{-1}
+ \quad\text{up to an error bounded by}\quad
+ \frac{e^{-qx}\prod_{k\ne1}|1-q\lambda_k|^{-1}}
+ {2\sqrt{q\lambda_1|1-q\lambda_1|}} .
+\]
+Here $q>0$ avoids the poles. On the new line apply Cauchy--Schwarz
+to the factors $1/z$ and $1/(1+z\lambda_1)$ and bound the other
+factors by their maxima. The bound concerns contour truncation for
+a given finite spectrum. It does not control spatial discretization,
+time quadrature or roundoff. At $x\ge0.001$ the weighted bound
+summed over both models was below $6\times10^{-50}$.
+
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Nodes $j$ & Flux zero & Lower threshold zero & Upper threshold zero\\
+\midrule
+48 & 607.28854 & 0.003421118 & 0.885240710\\
+80 & 607.28616 & 0.003421132 & 0.885240718\\
+112 & 607.28590 & 0.003421133 & 0.885240719\\
+\bottomrule
+\end{tabular}
+\end{center}
+A second time quadrature over $t=u^2$ with 240 time nodes and
+144 spatial nodes gave threshold zeros $0.003421134$ and $0.885240719$.
+Both calculations use exponential residues. The root counts in
+Theorem~\ref{th:cross} are lower bounds, and the numerical search
+does not establish uniqueness.
+
+\subsection{An oscillatory difference at the cancellation order}
+In Theorem~\ref{th:resonance} take $d=6$, $m=4$, $p=p_c=6$,
+$k=J=1$, $\beta=2/3$, $z=z_1=4.08+2i$ and
+$C_1=\xi\,2^{-w_1}\Gamma(-w_1)$ with $\xi=0.02$. Write $g=g_{w_1}$.
+For these values
+$|\xi|(1+2^{5/2}|d_1|+3^{5/2}|d_2|)<e^{-1/2}2^{-3/2}/\Gamma(3/2)$,
+so $f+\xi\Re g$ is positive. The predicted difference is
+\[
+ s^{4.36}\Delta F(s)=
+ \Re\left[K_z e^{-(2i/3)\log s}\right]+o(1),\qquad
+ K_z\simeq -0.045853+0.072692i.
+\]
+For numerical stability we formed $I+sK_G$ and $s(K_M-K_G)$
+separately, rescaled the constant and linear modes, then computed
+the determinant ratio by Cholesky factorization. At the eight successive
+predicted extrema $\log s=(\arg K_z+j\pi)/(2/3)$, $38\le j\le45$,
+the computed signs alternated on both 48- and 96-node spatial grids.
+On the finer grid the normalized values differed from the predicted
+extrema by less than $1.4\times10^{-4}$. This is a local numerical
+check. We retained the kernel expansion through fourth order and
+integrated only over $-50<\log t+(\log s)/3<\lceil(\log s)/12\rceil+5$,
+where $t<e^{-37}$. The proof of infinitely many sign changes
+uses the exact positive mixtures, independently of this truncation.
+
+A fixed spatial quadrature need not preserve $K_m=0$. Replacing the
+two diagonal coefficients by the discrete ones leaves a residual
+$\widehat K_m\simeq-4.42\times10^{-7}$ at 96 nodes. Its contribution
+to the plotted scale is $\widehat K_m s^{\varepsilon/3}$.
+Subtracting this term reduces the largest eight-point discrepancy
+to $3.7\times10^{-9}$ or less. An extrapolation at fixed resolution
+would eventually obscure the oscillation. This correction is a
+diagnostic for the discrete model.
+
+For an asymmetric example with the same $d,m,\varepsilon,\beta$,
+take $k=0$, $J=1$ and
+$P_M=0.0002[1+1.0232369255\cos\theta]$. Formula \eqref{eq:profiles}
+gives minima of approximately $-4.65\times10^{-6}$ for $P_M$ and
+$1.86\times10^{-4}$ for $P_F$. The explicit perturbation divided by the
+base density has absolute value below $0.244$ using the same interval
+bound as above, summed over both harmonics. The resulting differences
+have counts $(0,2)$. No numerical transform inversion is needed to
+determine the signs of these profiles.
+
+For a mixed example with $k=1$, $J=5$ we took $P_M$ to be
+$2\times10^{-7}$ times the cosine series with coefficients, in
+order of increasing frequency from 1 to 5,
+\[
+ \left(-\frac1{8192},\ \frac{20349233}{139101184},\
+ -\frac{4655581}{17387648},\ \frac18,\ -\frac1{8192}\right).
+\]
+The two profiles give counts $(4,8)$ numerically. We tested every
+$0\le k\le r\le n\le J\le5$ at $\beta=2/3$ and $1.5$.
+All 252 checks gave the requested counts. The orthogonality systems
+used rational arithmetic. The gamma multipliers and root checks used
+floating point. These tests concern the limiting profiles.
+
+\section{Discussion}
+The local covariance determines the leading finite-window moments
+until a finite spectral rank is exhausted. The smooth critical orders
+come from successive polynomial degrees. Fractional regularity leaves
+an infinite collection of directions at one scale. At integer
+regularity a single additional polynomial direction separates from
+that collection by a logarithmic factor. This separation explains
+why the power exponent alone misses the endpoint and why a common
+finite correction survives for two different clocks.
+
+The comparison result shows that strict inequalities of count factorial
+moments of every integer order at least two can coexist with the opposite ordering
+of waiting moments. At matched curvature the order where the sign is
+decided depends on the relative shift of the largest two eigenvalues
+and the mass transferred to the rest. At $p_c$ identical leading
+covariance data allow either sign or infinitely many reversals.
+For finite harmonic corrections with simple limiting zeros, exponential
+averaging can remove any even number of crossings allowed by the
+lowest frequency. Multiple limiting zeros, gaps inside a prescribed
+frequency set and aperiodic remainders require additional analysis. Open
+questions include nonidentical component spectra and a quantitative
+rate of convergence under stronger remainder assumptions. Instrument
+dead time, backgrounds and the choice of the trigger would need to
+be included before applying these high-flux formulas to photon data.
+
+\paragraph{Reproducibility.}
+The accompanying source archive contains the numerical programs,
+tabulated values and figure generation code. The calculations use
+deterministic quadrature and require no observational data.

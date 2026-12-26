@@ -1,0 +1,12 @@
+name = "gaussian_clock_moments"
+version = "0.1.0"
+defaultTargets = ["GaussianClocks"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.19.0"
+
+[[lean_lib]]
+name = "GaussianClocks"
+roots = ["CriticalOrders", "SignTransfer", "Cancellation", "CrossingCounts", "RootStability", "ClockCounts", "Covariance", "MomentCorrection", "TailOffset"]

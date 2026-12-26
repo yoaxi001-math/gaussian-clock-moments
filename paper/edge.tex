@@ -1,0 +1,112 @@
+\subsection{A nonoscillatory offset at the first tail scale}
+\label{sec:edge}
+The last strict inequality in \eqref{epsbd} can matter even for a
+standard Mat\'ern model. We treat the case in which this restriction
+is reached before either of the two spectral error terms.
+
+\begin{theorem}[Tail correction]\label{th:edge}
+Suppose that
+\[
+ \varepsilon_*=\omega(m-3)/m<\min(5-m,m-3),\qquad
+ \lambda=1+\omega/m,\qquad Q_*=2\alpha-\lambda .
+\]
+Retain $p=p_c>0$ and \eqref{eq:harm} with
+$\varepsilon=\varepsilon_*$, now allowing all $C_j$ to vanish.
+For the operator $B$ in \eqref{pbar} put
+$Z_B=\sum_i\lambda_i(B)Y_i$ with independent
+$\mathrm{Gamma}(\alpha,1)$ variables as in \eqref{det}. Set
+\[
+ K_*=-\frac{p}{m}a_2^{-\alpha}\Gamma(-\lambda)\E Z_B^\lambda <0.
+\]
+Then the two profile expansions, including one derivative, hold at
+$Q=Q_*$ with $K_*$ added to $P_F$ and $K_*/\Gamma(1+Q_*)$ added
+to $P_M$. In particular both differences are eventually negative
+if the next covariance correction is $o(|h|^{m+\varepsilon_*-1})$.
+\end{theorem}
+
+\begin{proof}
+Here $1<\lambda<2$ and $Q_*=\alpha-1+k_m+\varepsilon_*/3$.
+The pointwise estimate \eqref{eq:cerr} remains valid since
+$\varepsilon_*<5-m,m-3$. Write $s=Rz$, $|z|=1$, $\Rea z\ge0$ and
+$E(s,t)=\Delta\mathcal L-\sum_\ell^*G_\ell$.
+After multiplying \eqref{eq:cerr} by $pR^{Q_*}t^{p-1}$ the first two
+errors have integrals $o(1)$ by $t=R^{-1/3}w$ as before, using
+$\varepsilon_*<\omega$. Positive windows bounded away from zero
+and the extension of the model integrals again give $o(1)$.
+For the last error use $t=R^{-1/m}v$ and $B_*\le R^{-2\alpha}t^{-4\alpha}$.
+The resulting integrable majorant is a constant times
+$v^{-1-\omega}\min(1,v^m)$. Thus in this second variable the entire
+error is dominated by a fixed integrable function plus functions
+with vanishing $L^1$ norm. This suffices for passage to the limit
+by truncating at the fixed majorant.
+
+The spectrum of the compression of the $M$ kernel to $\rg Q_2$,
+scaled by $t^{-m}$, converges in $\ell^1$ to the spectrum of $B$.
+Indeed uniform kernel convergence gives individual convergence and
+trace convergence, and the operators are positive. Interlacing bounds
+each scaled eigenvalue after the first two of the full kernel by the
+corresponding compressed eigenvalue. The difference of sums tends to
+zero by the diagonal errors $O(t^{5-m}+t^{m-3})$ proved above.
+For $G$ the scaled tail trace tends to zero. In particular
+$\E Z_B=\alpha b_m>0$ and $\E Z_B^2<\infty$.
+
+At fixed $v>0$, the two leading scaled arguments $R\lambda_i(t)$
+diverge, while the tail products and their logarithmic derivatives
+converge uniformly in $z$. For the latter assertion, both
+$\log(1+zv^m u)$ and $zv^m u/(1+zv^m u)$ are Lipschitz in $u\ge0$
+with constant $v^m$. Of the model terms only the leading part of
+$G_m$ persists. For $j=0,1$ this yields
+\begin{align*}
+ pR^{Q_*-p/m}v^{p-1}(\D^j E)(Rz,R^{-1/m}v)
+ \ \longrightarrow\ (z\partial_z)^j\Big\{
+ &p a_2^{-\alpha}z^{-2\alpha}v^{p-1-4\alpha}\\[-1pt]
+ &{}\times[1-\E e^{-zv^m Z_B}-zv^m\E Z_B]\Big\}.
+\end{align*}
+The bracket and its logarithmic derivative are $O(\min(v^{2m},v^m))$
+by the first two moments, uniformly on this semicircle. This bound
+also gives absolute convergence for the differentiated integral.
+For positive real $z$ substitute $u=zv^m Z_B$ before expectation and
+integrate twice by parts, using
+$\int_0^\infty(1-e^{-u}-u)u^{-1-\lambda}\dd u=-\Gamma(-\lambda)$.
+The resulting integral of the limit is
+$(-Q_*)^j K_* z^{-Q_*}$ by analytic continuation and continuity up
+to the imaginary axis. The model terms retain their original
+coefficients, and \eqref{eq:cminv} transfers the offset to the
+threshold profile.
+\end{proof}
+
+\paragraph{A Mat\'ern example.}
+Set $d=6$, $m=4$, $R_G=e^{-h^2/2}$ and
+$R_M=(1+|h|)e^{-|h|}$, the unperturbed mixture in \eqref{eq:baseC}.
+Then $p=6$, $C=1/3$, $a_2=1/12$, $\varepsilon_*=1/2$,
+$Q_*=9/2$ and $\Tr B=1/105$. Thus a sufficiently weak
+first harmonic added to this mixture by the construction above
+leaves both profiles strictly negative at this endpoint.
+The counts are $(0,0)$ for $k=J=1$, whereas the unshifted profiles
+would have counts $(2,2)$.
+This explains why the strict inequality in the classification cannot
+in general be replaced by equality.
+
+For a numerical check, the kernel of $B$ is the compression of
+$|u-v|^3/3$ off the two affine modes. This is four times the
+covariance of once integrated Brownian motion after removing its
+linear trend. Indeed, subtracting four times the unprojected covariance
+$\int_0^{u\wedge v}(u-t)(v-t)\dd t$ leaves a polynomial annihilated
+by the two projections. For a general spectral equivalence of detrended
+and conditioned integrated processes see \cite[Theorem 5.1]{naznik}.
+Differentiating the eigenvalue equation four times gives
+$f''''=\kappa^4 f$, with $f''=f'''=0$ at both endpoints and eigenvalue
+$4/\kappa^4$. Conversely integration gives the two moment constraints,
+and the residual affine polynomial vanishes by orthogonality.
+The free boundary determinant gives $\cos\kappa\cosh\kappa=1$.
+The nonzero roots in $\kappa^4$ are positive by integration by parts
+and simple by differentiation. The normalized characteristic function
+$6(1-\cos\kappa\cosh\kappa)/\kappa^4$ is entire of order $1/4$
+in $\kappa^4$. Its genus-zero product at $\kappa^4=-4v^4$ gives
+\[
+ \det(I+v^4 B)=\frac{3}{4v^4}(\cosh(2v)+\cos(2v)-2).
+\]
+Integration of the subtracted determinant and a separate spectral
+calculation give $K_*\simeq-32.11969$ and
+$K_*/\Gamma(1+Q_*)\simeq-0.61364$. These numerical values illustrate
+the analytic sign determination.

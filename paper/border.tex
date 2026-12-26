@@ -1,0 +1,342 @@
+\section{Crossing counts at the cancellation order}\label{sec:resonance}
+We now fix $T<\infty$ and keep \eqref{pair}--\eqref{pbar}. A signed
+difference can oscillate even when its positive constituents are monotone.
+The issue is whether two such differences can come from ordered Gaussian
+covariances with matching leading data. Log-periodic effects are familiar
+in Gaussian models \cite{bojdecki}, spectral small deviations
+\cite{rastegaev} and Laplace transforms \cite{kevei,kernlage}.
+The Fourier multiplier for the averaging step and its variation
+property have precedents \cite{kernlage,msw,sizer}. We use these facts
+together with a short-window calculation and a construction that
+preserves a prescribed range of harmonics.
+
+Take $p=p_c>0$, so $\alpha\ge1$ and
+$\omega=4\alpha-p-m=2\alpha(m-3)/(m-1)>0$. Fix $\beta>0$ and set
+\begin{equation}\label{epsbd}
+ 0<\varepsilon<\min\{5-m,m-3,\omega(m-3)/m\},\qquad
+ z_j=m+\varepsilon+3\ii j\beta .
+\end{equation}
+For integers $0\le k\le J$ assume a finite next term
+\begin{equation}\label{eq:harm}
+ R_M(h)=1-ch^2+C|h|^{m-1}
+  +\sum_{j=k}^J\Rea(C_j|h|^{z_j-1})+o(|h|^{m+\varepsilon-1}),
+\end{equation}
+where $C_k C_J\ne0$ and $C_0$ is real when present. Set coefficients
+below $k$ to zero. The frequency restriction concerns the correction
+in $\log |h|$, not the spectral support of the Gaussian process.
+
+\begin{theorem}[Counts in a prescribed harmonic band]\label{th:resonance}
+Let $Q=\alpha-1+(p+m+\varepsilon-\alpha)/3$ and define
+\[
+ f_F(L)=e^{QL}\Delta F(e^L),\qquad f_M(L)=e^{QL}\Delta M(e^{-L}).
+\]
+There are real trigonometric polynomials $P_F,P_M$ given in
+\eqref{eq:profiles} with the same active harmonics as \eqref{eq:harm}.
+For $i=F,M$ and $b=0,1$,
+\[
+ \frac{d^b}{dL^b}\big[f_i(L)-P_i(\beta L)\big]=o(1)
+ \qquad(L\to\infty).
+\]
+Suppose that neither profile has a multiple zero. Choose an initial
+phase at which both are nonzero. In each sufficiently late period
+of length $2\pi/\beta$ starting at that phase, the two clock differences
+have only simple zeros. Their counts satisfy
+\[
+             (N_F,N_M)=(2r,2n),\qquad k\le r\le n\le J .
+\]
+Conversely, every such integer pair occurs for each prescribed $\beta$
+even if all $C_j$ for $k\le j\le J$ must be nonzero. The construction fixes
+$R_G=e^{-h^2/2}$, $m,d,\varepsilon$ and the same $C>0$ in
+\eqref{eq:baseC}, with $0<R_G(h)<R_M(h)$ for all $h\ne0$.
+\end{theorem}
+
+The prescribed period may be a multiple of the fundamental period.
+A profile with no zeros is allowed. In particular a threshold difference
+can change sign twice per period while the flux difference stays eventually
+positive. The order $p_c$ concerns cancellation of a difference and need
+not be a transition order for an individual clock.
+
+\begin{proof}[Proof of Theorem~\ref{th:resonance}]
+Put $a=a_2=c/6$ and suppress the subscript $p$ on the clock differences. Associate coefficients $c_m=C$, $c_{z_j}=C_j$ and set
+\[
+ A_\ell=\frac{2c_\ell}{\ell(\ell+1)},\quad
+ b_\ell=\frac{2(\ell-3)A_\ell}{\ell+3},\quad
+ k_\ell=\frac{p+\ell-\alpha}{3},\qquad \delta_\ell=\alpha-1+k_\ell .
+\]
+Use $\sum^*$ for a sum over $m,z_0,\ldots,z_J$, replacing each nonreal term by
+the average over its parameter and the conjugate parameter with conjugated
+coefficient. In this convention $s$ itself is never conjugated.
+
+\noindent\textbf{Spectral shifts.}
+Let $\lambda_i$ be the descending eigenvalues of $tR(t(u-v))$ on $[0,1]$
+and $\Delta_i=\lambda_{i,M}-\lambda_{i,G}$. As in \eqref{shifts}, the normalized even and odd directions
+$1,\sqrt{12}(u-1/2)$ have diagonal integrals $A_\ell,-A_\ell-b_\ell$ for
+$c_\ell|u-v|^{\ell-1}$. For the second, integrate
+$2c_\ell h^{\ell-1}(1-3h+2h^3)$ from 0 to 1. Reflection decouples the blocks.
+Their first diagonals are $t-at^3+O(t^m)$ and $at^3+O(t^m)$.
+The remaining compression is positive and has trace $O(t^m)$ by subtraction
+from $t$. The off-diagonal couplings have norm $O(t^3)$ and $O(t^m)$, since the
+odd quadratic block has rank one. Eliminating the complement in the eigenvalue
+equation bounds each diagonal error by the squared coupling divided by its gap,
+of orders $t$ and $t^3$, respectively. Thus the errors $O(t^5+t^{2m-3})$ are
+$o(t^{m+\varepsilon})$. Positivity and the trace identity give
+\[
+ (\Delta_1,\Delta_2,\textstyle\sum_{i\ge3}\Delta_i)
+ =\sum\nolimits_\ell^* t^\ell(A_\ell,-A_\ell-b_\ell,b_\ell)+o(t^{m+\varepsilon}),
+ \qquad \sum_i|\Delta_i|=O(t^m).
+\]
+
+\noindent\textbf{Differentiable remainder.}
+For $\Rea s\ge0$, $s\ne0$, use principal powers, $R=|s|$, $\D=s\partial_s$,
+$u=Rt$, $y=Rt^m$, $q=ast^3$. Interpolate
+$\lambda_i(\theta)=\lambda_{i,G}+\theta\Delta_i$. The Gaussian quadratic
+functional gives $\mathcal L_\theta=\prod_i(1+s\lambda_i(\theta))^{-\alpha}$
+at the two endpoints, by the expansion of $I_t$ as a sum of independent unit-rate gamma variables of shape $\alpha$ weighted by the eigenvalues. The trace and absolute shift sums justify differentiation
+of the product on bounded sets. Hence
+\[
+ \Delta\mathcal L=\mathcal L_0-\mathcal L_1
+ =\alpha s\int_0^1\mathcal L_\theta
+       \sum_i\frac{\Delta_i}{1+s\lambda_i(\theta)}\dd\theta .
+\]
+Put $H=(st)^{-\alpha}(1+q)^{-\alpha}$, $B_*=(Rt)^{-\alpha}(1+Rt^3)^{-\alpha}$,
+and $G_\ell=\alpha st^\ell H[b_\ell-(A_\ell+b_\ell)/(1+q)]$.
+For small $t$, uniformly in $\arg s$ and $j=0,1$,
+\begin{equation}\label{eq:cerr}
+ \left|\D^j\Big(\Delta\mathcal L-\sum\nolimits_\ell^*G_\ell\Big)\right|
+ \le C' yB_*\big[\eta(t)t^\varepsilon+\min(1,1/u)+\min(1,y)\big],\quad \eta(t)\to0 .
+\end{equation}
+Indeed $|1+s\lambda|\ge\max\{1,(1+R\lambda)/\sqrt2\}$. When $u\ge1,y\le1$
+the first two factors relative to $H$ have errors, also after one $\D$, bounded by
+$O(u^{-1}+t^2+t^{m-3})$ by division of their bases by $st,1+q$.
+The tail log product and its derivative are $O(y)$ by the trace bound.
+The corresponding reciprocals in the shift sum can be replaced by $0,(1+q)^{-1},1$
+with respective errors $O(1/u),O(t^{m-3}),O(y)$ including derivatives.
+These estimates prove \eqref{eq:cerr} in this range. For $u<1$, $B_*$ is bounded below and
+$|\D\log\mathcal L_\theta|\le\alpha Rt$. For $y>1$, bound the two endpoint
+products separately by $O(B_*)$ and their logarithmic derivatives by $O(2+y)$.
+Both remaining ranges therefore cost at most $O(yB_*)$.
+For the small-$u$ range this uses the interpolation formula and
+$\sum|\Delta_i|=O(t^m)$. In the large-$y$ range the first two factors provide
+the product bound, and the trace beyond the first two is $O(t^m)$.
+The direct endpoint estimate avoids an additional factor $y$ from differentiating
+the interpolated product inside the integral.
+
+\medskip
+\noindent\textbf{Integration and inversion.}
+For $t_0\le t\le T$ the two leading eigenvalues have a common positive lower
+bound by compression to a fixed sufficiently short interval $[0,t_0]$. The trace
+is at most $T$, so the contribution to $\Delta F$ and its first $\D$ derivative
+is $O(R^{1-2\alpha})$. Extending the model integrals over $[t_0,\infty)$ costs
+the same order since $p+\Rea\ell<4\alpha$. This is negligible since $Q<2\alpha-1$.
+
+Multiply \eqref{eq:cerr} by $pR^Qt^{p-1}$ and set $t=R^{-1/3}v$. A constant times
+\[
+ v^{3k_m-1}(1+av^3)^{-\alpha}
+ \big(v^\varepsilon+v^{-\varepsilon/2}+v^{m\varepsilon/(m-3)}\big)
+\]
+dominates the transformed integrand. Use $\min(1,w)\le w^\rho$ with
+$\rho=\varepsilon/2$ and $\varepsilon/(m-3)$ for the last two errors.
+The outside factor multiplying the three errors is $R^{\varepsilon/3}$. The original scaled errors tend to zero for fixed $v>0$ because
+$\varepsilon<\min(2,m-3)$. Integrability follows from
+$3k_m=\alpha(m+3)/(m-1)>2$ and $3(\alpha-k_m)=\omega$.
+
+For real $s>0$ the substitution $q=ast^3$ gives
+$p\int_0^\infty t^{p-1}G_\ell\dd t=K_\ell s^{-\delta_\ell}$, where
+\[
+ K_\ell=\frac p3 a^{-k_\ell}\B(k_\ell,\alpha-k_\ell)
+       [b_\ell k_\ell-A_\ell(\alpha-k_\ell)].
+\]
+Here $0<\Rea k_\ell<\alpha$. The integral and its logarithmic derivative extend
+by analyticity and boundary continuity to the same half-plane away from zero.
+The bracket equals
+$A_\ell(\ell-1)(\ell-m)[1+4\alpha/((m-1)(\ell-1))]/(\ell+3)$.
+Thus $K_m=0$ and $D_j=K_{z_j}|_{c_{z_j}=1}\ne0$, using the absence of zeros of
+the gamma function. Uniformly in the closed right half-plane, for $j=0,1$,
+\begin{equation}\label{eq:cf}
+ \D^j\Delta F(s)=\sum\nolimits_\ell^*
+ (-\delta_\ell)^j K_\ell s^{-\delta_\ell}+o(R^{-Q}).
+\end{equation}
+
+\noindent\textbf{Threshold inversion.}
+The Laplace transform of $\Delta M$ is $\Delta F(s)/s$ by Fubini.
+The mixture is continuous at positive thresholds since each $I_t$, $t>0$,
+has a nondegenerate gamma summand. On any fixed vertical line of positive real part,
+\eqref{eq:cf} ensures absolute integrability of the transform. Fourier inversion with
+real part chosen as $1/x$ gives
+\begin{equation}\label{eq:cminv}
+ \Delta M(x)=\int_{\mathbb R}\frac{e^{1+\ii v}}{2\pi(1+\ii v)}
+             \Delta F((1+\ii v)/x)\dd v .
+\end{equation}
+For $L=\log(1/x)$, differentiation acts as $\D$ on the last factor.
+The integrands before and after differentiation are bounded by a constant
+times $x^Q|1+\ii v|^{-1-Q}$ for small $x$. Inverting each power and using \eqref{eq:cf}
+for the remainders proves the asserted convergence with one derivative.
+With the local notation $A=1+Q$ and $\theta=\beta L$ the two profiles are
+\begin{equation}\label{eq:profiles}
+ P_F(\theta)=\sum_{j=0}^J\Rea(D_j C_j e^{-\ii j\theta}),\quad
+ P_M(\theta)=\sum_{j=0}^J\Rea\left(\frac{D_j C_j e^{-\ii j\theta}}{\Gamma(A+\ii j\beta)}\right).
+\end{equation}
+Around each simple zero take a small interval where the derivative has fixed
+sign and is bounded away from zero. Off these intervals the absolute value has
+a positive minimum. The two uniform errors imply one simple crossing per
+interval and none elsewhere in every sufficiently late period.
+For complex $s$ the conjugate terms used in \eqref{eq:cf} are essential. Taking the
+real part of a single power before inversion would destroy analyticity.
+
+\medskip
+\noindent\textbf{Realization of the threshold profile.}
+In the converse direction choose $R_G(h)=e^{-h^2/2}$, $\nu=(m-1)/2$ and
+\begin{equation}\label{eq:baseC}
+ f(u)=\frac{(\nu-1)^\nu}{\Gamma(\nu)}
+ u^{-1-\nu}e^{-(\nu-1)/u},\quad
+ C=\frac{(\nu-1)^\nu\Gamma(-\nu)}{2^\nu\Gamma(\nu)} .
+\end{equation}
+This inverse gamma density has mean one. Given any real trigonometric polynomial
+$P(\theta)=\sum_{j=0}^J\Rea(p_j e^{-\ii j\theta})$, with $p_0$ real,
+we will realize $P_M=\rho P$ for a sufficiently small $\rho>0$.
+Set $C_j=\rho p_j\Gamma(A+\ii j\beta)/D_j$ and $w_j=(z_j-1)/2$.
+For $w=w_j$ define
+\begin{align*}
+ g_w(u)&=\mathbf 1_{[1,\infty)}(u)u^{-1-w}
+   +d_1\mathbf 1_{[1,2)}(u)+d_2\mathbf 1_{[2,3)}(u),\\
+ d_1&=(w-1)^{-1}-5/(2w),\qquad d_2=3/(2w)-(w-1)^{-1}.
+\end{align*}
+Direct integration gives $\int g_w=\int ug_w=0$. Since
+$1<\nu<\Rea w<2$, each $|g_w|/f$ is bounded. Consequently
+\[
+ f_*(u)=f(u)+\sum_{j=0}^J
+ \Rea\left(\frac{C_j2^{w_j}}{\Gamma(-w_j)}g_{w_j}(u)\right)
+\]
+is at least $f/2$ for small enough $\rho$ and retains both moments. The mixture
+$R_M(h)=\int_0^\infty e^{-uh^2/2}f_*(u)\dd u$ is a covariance with the
+required strict ordering by Jensen's inequality. Gaussian increment moments and
+$1-R_M(h)=O(h^2)$ yield a continuous version.
+
+To check the coefficients, subtract the constant and the linear term in $h^2$.
+Twice integrating by parts gives
+\[
+ \int_0^\infty(e^{-v}-1+v)v^{-1-w}\dd v=\Gamma(-w),
+ \qquad 1<\Rea w<2 .
+\]
+After subtraction of their pure power tails on $(0,\infty)$, $f$ and $g_w$
+have remainders integrable in absolute value against $u^2\dd u$.
+At zero this uses $\Rea w<2$, and at infinity it uses $\nu>1$.
+The residual transform is therefore $O(h^4)$. Substitution of $v=uh^2/2$
+in the power terms gives precisely $c=1/2$, $C$ above and the prescribed
+$C_j$. In fact the amplitude can be prescribed. For $U>3$, start the
+power tail at $U$ instead of 1, leave the compact intervals unchanged,
+and take
+\[
+ a_w=U^{-w}/w,\quad b_w=U^{1-w}/(w-1),\quad
+ d_1=b_w-5a_w/2,\qquad d_2=3a_w/2-b_w .
+\]
+The two moments still vanish and the new $\sup |g_w|/f$ is
+$O(U^{\nu-\Rea w}+U^{1-\Rea w})=o(1)$. Thus one can even take
+$\rho=1$ by increasing $U$ for each finite target. The $O(h^4)$
+constant may then depend on $U$.
+
+\medskip
+\noindent\textbf{Counting zeros with multiplicities.}
+For a nonzero real trigonometric polynomial $P$, denote by $V(P)$ its
+strict cyclic sign changes, by $D(P)$ the number of distinct zeros and
+by $Z(P)$ the total multiplicity of the zeros on the circle. Define, for $b>0$,
+\[
+ S_bP(\theta)=\frac{1}{\Gamma(b)}\int_0^\infty e^{-v}v^{b-1}
+                 P(\theta-\beta\log v)\dd v .
+\]
+Then $P_F=\Gamma(A)S_A P_M$. We record a proof of the bound
+$Z(S_A P)\le V(P)$ for this multiplier. The cyclic variation
+principle is classical \cite{msw,sizer}.
+
+First $V(S_bP)\le V(P)$ by Euler's product on the modes $e^{-\ii j\theta}$,
+\[
+ \frac{\Gamma(b+\ii j\beta)}{\Gamma(b)}
+ =\lim_{N\to\infty} N^{\ii j\beta}
+ \prod_{h=0}^N\frac{b+h}{b+h+\ii j\beta}.
+\]
+The first factor translates the circle. Each remaining factor sends $g$
+to the periodic solution of $y-\beta y'/(b+h)=g$. At alternating
+positive maxima and negative minima of $y$, $g=y$, so strict sign
+changes cannot increase. The limit is uniform for a finite polynomial.
+Any additional strict changes would be witnessed at finitely many points.
+
+For $y_h=S_{A+h}P$ the gamma recurrence gives
+$y_{h+1}=y_h-\beta y_h'/(A+h)$. On each open arc between consecutive
+zeros of $y_h$, including the full open arc if there is a single zero,
+write $\sigma$ for its sign. The signs of $y_{h+1}$ just inside the two
+endpoints are $-\sigma$ and $\sigma$ by the first nonzero Taylor term.
+Every multiple zero also persists at the same point with multiplicity
+one lower. Consequently $V(y_{h+1})\ge D(y_h)$ and
+$D(y_{h+1})-D(y_h)$ is at least the number of distinct multiple zeros of
+$y_h$. Each initial zero of order $b$ contributes to at least $b-1$ such
+increments. Since a degree-$J$ trigonometric polynomial has at most $2J$
+zeros counted with multiplicity by reduction to an ordinary polynomial,
+\[
+ Z(y_0)\le D(y_{2J})\le V(y_{2J+1})\le V(P).
+\]
+None of the multipliers vanishes. Both profiles have lowest frequency
+$k$, so the Sturm--Hurwitz bound \cite{tabach} gives at least $2k$
+strict changes. Indeed, if the $2a<2k$ changes occur at $\theta_i$,
+the product $\prod_i\sin((\theta-\theta_i)/2)$ has degree at most $a$.
+Its product with the profile has constant sign and nonzero integral,
+contrary to orthogonality. The empty product is 1. This proves necessity.
+
+\medskip
+\noindent\textbf{Realizing the counts without introducing lower frequencies.}
+For $k\le r\le n\le J$ let $b=n-r$, $W(x)=(1-x)^b$,
+$d\mu(x)=dx/\sqrt{1-x^2}$ on $(-1,1)$ and let $q_r$ be the monic degree-$r$
+polynomial orthogonal to all lower degrees for $W\,d\mu$. Take $q_0=1$.
+Its $r$ roots are simple and interior. Otherwise multiplication by the
+product of the interior sign-changing factors would contradict
+orthogonality. Set $P(\theta)=W(\cos\theta)q_r(\cos\theta)$.
+All frequencies below $r$ vanish by orthogonality and evenness, and the
+frequency $r$ is present by the positive squared norm of $q_r$.
+Thus $V(P)=2r$. The extra zero of order $2b$ at zero when $b>0$
+causes no sign change. The bounds just proved give
+\[
+          2r\le V(S_A P)\le Z(S_A P)\le V(P)=2r .
+\]
+In particular all output zeros are simple.
+
+For $b>0$ split the endpoint factor by taking
+$W_\delta(x)=\prod_{i=1}^b(1-x-i\delta)$, with $\delta>0$ small and
+$i$ an integer index. Recompute the monic $q_{r,\delta}$ with this
+weight. Although the new weight changes sign, the finite Gram matrix
+on degrees below $r$ remains positive definite by continuity. Hence the
+linear system is invertible, and $q_{r,\delta}\to q_r$ coefficientwise.
+For $r=0$ the system is empty. The $r$ simple interior roots persist
+away from the $b$ new distinct interior roots near 1. The perturbed
+threshold polynomial therefore has $2n$ simple zeros and still no
+frequencies below $r$. Its image under $S_A$ retains $2r$ simple zeros
+by $C^1$ continuity in finite degree. If $b=0$ the initial polynomial
+already has the desired counts.
+
+Finally insert arbitrarily small nonzero coefficients at any missing
+frequencies in $[k,J]$. Both counts are stable under this perturbation.
+Apply the covariance construction with a sufficiently small common
+positive amplitude. The derivative estimates transfer the counts from
+the profiles to the actual clocks.
+\end{proof}
+
+\noindent\textbf{Gaps and two instructive cases.}
+The freedom to use intermediate harmonics matters. With support
+$\{1,3\}$ the profiles reverse sign after a half period, so each
+simple-zero count must be 2 or 6. The count 4 is impossible.
+
+For the threshold profile up to a positive factor, take $P=1+b\cos\theta$ with
+\[
+ 1<b<\Gamma(A)/|\Gamma(A+\ii\beta)|.
+\]
+This interval is nonempty by strict triangle inequality in Euler's integral.
+Then $P_F>0$, whereas $P_M$ changes sign twice. In particular, one cannot infer
+the eventual sign of the threshold difference from the eventual sign of the
+flux difference. For a pure first harmonic with no constant term, consecutive
+roots are asymptotically $\pi/\beta$ apart in $L$. The threshold roots are shifted
+from the flux roots by $-\arg\Gamma(A+\ii\beta)/\beta$ modulo that spacing.
+With $d=6$, $m=4$, $\varepsilon=0.08$ and $\beta=2/3$, consecutive fluxes
+have limiting ratio $e^{3\pi/2}\simeq111.32$.
+
+Both eventual signs follow by choosing either sign of a nonzero constant
+profile. The pure harmonic example gives infinitely many reversals of
+both differences. These special cases use identical leading covariance
+data in \eqref{pair}.

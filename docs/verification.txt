@@ -1,0 +1,60 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Lean modules checked with -DwarningAsError=true. SHA-256 uses LF newlines.
+
+CriticalOrders.lean  7a6f425a71d540033c2d23cb461509dcb298fdd71939124daca9858a18d32c35
+  GaussianClocks.Orders.branch_exists  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.Orders.adjacent_tie_iff  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.Orders.minimizer_iff  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.Orders.unique_interior  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.Orders.critical_pair  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.Orders.terminal_regimes  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.Orders.finite_saturation  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.Orders.final_scale  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.Orders.integer_endpoint  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.Orders.bound_at_scale  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.Orders.envelope_lower  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.Orders.unique_scale  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.Orders.critical_plateau  [propext, Classical.choice, Quot.sound]
+
+SignTransfer.lean  02378b8283d1401cddb7daed19df3a4a26ea26d0b213f45ada55b4f585c57a56
+  GaussianClocks.SignTransfer.negative_of_zero_area  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.SignTransfer.threshold_roots  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.SignTransfer.crossings_of_average  [propext, Classical.choice, Quot.sound]
+
+Cancellation.lean  446f75172a0c202906881657e26644fad80a3ee4b2ed3b0b8f34ea3337df76b8
+  GaussianClocks.Cancellation.bracket_factor  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.Cancellation.leading_cancel  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.Cancellation.k_strip  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.Cancellation.bracket_ne_zero  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.Cancellation.gap_formula  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.Cancellation.eps_lt_gap  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.Cancellation.harmonic_nonzero  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.Cancellation.matern_parameters  [propext, Classical.choice, Quot.sound]
+
+CrossingCounts.lean  2894497c2332bdeff4098055c3452f86e6097735d6144abc1714e3c5fa23959b
+  GaussianClocks.Crossings.multiplicity_chain  [propext, Quot.sound]
+  GaussianClocks.Crossings.multiplicity_le_variation  [propext, Quot.sound]
+  GaussianClocks.Crossings.simple_of_saturation  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.Crossings.band_counts  [propext, Classical.choice, Quot.sound]
+
+RootStability.lean  211993d65fca7d70c75aa6ef839881b11bc15f2a1a444bedce4ea8070cad034a
+  GaussianClocks.Stability.stable_zeros  [propext, Classical.choice, Quot.sound]
+
+Covariance.lean  90f503000109501784f771c2c98ee474bf21cbabb94bcbd32001320aaebe6a0e
+  GaussianClocks.Covariance.mixture_comparison  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.Covariance.strict_order  [propext, Classical.choice, Quot.sound]
+
+MomentCorrection.lean  aa36bf76b47076a8b0a7cca133bfe2c0aba5b06b5c82d6f1409782088fd7f2ba
+  GaussianClocks.MomentCorrection.correct_moments  [propext, Classical.choice, Quot.sound]
+
+TailOffset.lean  591d590b4d155a9928dc62c64b3b060652c0eceddff5b93a4c44ee0a3fb39745
+  GaussianClocks.Tail.reflected_positive  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.Tail.moment_positive  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.Tail.coefficient_negative  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.Tail.suppression  [propext, Classical.choice, Quot.sound]
+
+ClockCounts.lean  5a854e758b9b9a768d781c29fee15a585a9926970ce565cd2a2732710053196e
+  GaussianClocks.Profile.transfer  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.eventual_band_counts  [propext, Classical.choice, Quot.sound]
+
+PASS   9 modules   38 named axiom reports

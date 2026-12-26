@@ -1,0 +1,268 @@
+\section{Integer regularity and the double logarithm}\label{sec:integer}
+Suppose $n\ge1$ is an integer, $\mu_{2n-2}<\infty$ and, for $C>0$
+and $D_0\in\R$,
+\begin{equation}\label{integer}
+ R(h)=\sum_{j<n}\frac{(-1)^j\mu_{2j}h^{2j}}{(2j)!}
+   +(-1)^n C h^{2n}\log(1/|h|)+D_0h^{2n}+o(|h|^{2n}).
+\end{equation}
+Integer Mat\'ern covariances have this form \cite{anderes,mure}.
+Use the following constants and positive operator, with $Q=Q_{n+1}$,
+\begin{align}
+ m&=2n+1,\quad p_0=\alpha n^2,\quad p_*=\alpha(n+1)^2,\quad
+ \beta=\alpha(n+1),\nonumber\\
+ a&=C\binom{2n}{n} b_n^2,\qquad A_0=a/m,\qquad
+ H=p_*(c_na)^{-\alpha}m^{\alpha-1},\label{ic}\\
+ B&=Q\big[(-1)^n C |u-v|^{2n}\log(1/|u-v|)\big]Q,\quad
+ h(y)=\det(I+yB)^{-\alpha}=\E e^{-yZ_B}.\nonumber
+\end{align}
+Here $Z_B=\sum_i\lambda_i(B)Y_i$, with gamma variables as in \eqref{det}.
+Write $\gamE$ for Euler's constant and $\psi$ for the digamma function.
+
+\begin{theorem}[Integer endpoint]\label{th:int}
+Through $p=p_0$ inclusive, \eqref{interior} and \eqref{edge} hold
+with $N=\infty$. For $p>p_0$ put $b=(p-p_0)/m$ and $S=\log s$.
+If $p<p_*$, then
+\begin{equation}\label{ilow}
+ F_p(s)\sim \frac{p}{m} c_n^{-\alpha} A_0^{-b}\Beta(b,\alpha-b)
+                s^{-\alpha n-b} S^{-b}.
+\end{equation}
+If $p>p_*$, then
+\begin{equation}\label{ihigh}
+ F_p(s)\sim \frac{p}{m}(c_n A_0)^{-\alpha}
+ s^{-\alpha n-b}S^{-\alpha}\int_0^\infty y^{b-\alpha-1} h(y)\dd y .
+\end{equation}
+The inverse moments follow from \eqref{taub}. At $p=p_*$ the two
+expansions, with $S$ chosen separately, are
+\begin{align}
+ F_{p_*}(s)&=H s^{-\beta} S^{-\alpha}(\log S+\cst+o(1)),
+                      && S=\log s,\label{doublef}\\
+ M_{p_*}(x)&=\frac{H x^\beta}{\Gamma(1+\beta)}
+             S^{-\alpha}(\log S+\cst+o(1)),
+                      && S=\log(1/x),\label{doublem}\\
+ \cst&=\log A_0-2\gamE-\psi(\alpha)-\E\log Z_B .\nonumber
+\end{align}
+In particular the constant inside the parentheses depends only on
+$n$ and $d$. The amplitude $H$ depends on the covariance.
+\end{theorem}
+
+We give a stronger, uniform version at the endpoint. It specifies
+how close two orders need to be for the two scales to compete.
+For $\rho=s$ or $1/x$, write $S=\log\rho$, $r=(p-p_*)/m$, and set
+\begin{equation}\label{normmom}
+ \mathcal F_r=\frac{F_p(s)}{H(p/p_*)s^{-\beta-r} S^{-\alpha}},\qquad
+ \mathcal M_r=\frac{\Gamma(1+\beta+r)M_p(x)}
+                    {H(p/p_*)x^{\beta+r} S^{-\alpha}} .
+\end{equation}
+\begin{theorem}[Uniform expansion]\label{th:uniform}
+Uniformly for $r$ in compact subsets of $(-\min(1,\alpha),1)$,
+both quantities in \eqref{normmom} equal
+\begin{equation}\label{mellin}
+ \Gamma(r)\E Z_B^{-r}
+  +(A_0 S)^{-r}\frac{\Gamma(\alpha+r)\Gamma(-r)}{\Gamma(\alpha)}
+  +o(1).
+\end{equation}
+At zero the sum is evaluated by continuity. The error is additive,
+including for fixed negative $r$ where the second term grows.
+At fixed positive $r$ the second displayed term is itself $o(1)$.
+The estimate does not resolve that term separately there.
+\end{theorem}
+
+\subsection{The two last spectral scales}
+Put $\ell=\log(1/t)$, $t<e^{-1}$. As in \eqref{norm}, divide the
+rows and columns of $K_t$ by $t^{i+1/2}$ for $i<n$,
+$t^{m/2}\sqrt{\ell}$ for $P_n$, and $t^{m/2}$ on $\rg Q$.
+The scaled operator has block form
+\begin{equation}\label{blocks}
+ \begin{pmatrix}
+ G_n+O(t^2\ell)&O(\ell^{-1/2})&O(t\ell)\\
+ *&a+O(1/\ell)&O(\ell^{-1/2})\\
+ *&*&B+o_1(1)
+ \end{pmatrix},
+\end{equation}
+where $o_1$ denotes trace norm convergence to zero. To verify the
+first block, odd $i+j$ entries vanish by reflection about $1/2$.
+For even $i+j$ the first possible term beyond degree $i+j$ is two
+degrees higher. Orthogonality in the mixed blocks requires degree at
+least the sum of the two lowest participating degrees. In particular
+the degree-$2n$ polynomial contributes only
+$(-1)^n\binom{2n}n b_n^2$ on $P_n$ against itself and vanishes
+between $P_n$ and $\rg Q$. The pure logarithmic kernel with argument
+$|u-v|$ is bounded. These observations give all mixed estimates.
+The trace argument of \eqref{norm} applies to the last block.
+No rate for $o_1(1)$ will be needed.
+
+For strict positivity of $B$ on $\rg Q$, integrate
+\[
+ \cos(\xi h)-\sum_{j<n}\frac{(-1)^j(\xi h)^{2j}}{(2j)!}
+ -\one_{\{|\xi|\le1\}}\frac{(-1)^n(\xi h)^{2n}}{(2n)!}
+\]
+against $|\xi|^{-2n-1}\dd\xi$ on $\R$. The integrand with weight is
+$O(|\xi|)$ at zero and $O(|\xi|^{-3})$ at infinity, uniformly for
+$|h|\le1$. Scaling gives $2(-1)^nh^{2n}\log(1/|h|)/(2n)!$
+plus a constant times $h^{2n}$. Thus for $Qf=f$,
+\[
+ \langle f,Bf\rangle=\frac{C(2n)!}{2}\int_{\R}
+ \left|\int_0^1 f(u)e^{-iu\xi}\dd u\right|^2|\xi|^{-2n-1}\dd\xi .
+\]
+This also shows that $B$ has infinite rank. Consequently $h$ decays
+faster than every power, $Z_B$ has all negative moments by comparison
+with finite gamma sums, and $\E|\log Z_B|<\infty$ since $\E Z_B<\infty$.
+As in \eqref{bound}, for each fixed $j$ and sufficiently small $t$,
+\begin{equation}\label{ibound}
+ D(s,t)\ge C_j\prod_{i<n}(1+st^{2i+1})(1+st^m\ell)(1+st^m)^j.
+\end{equation}
+
+For later use, the eigenvalues numbered from one satisfy
+\begin{align}
+ \prod_{i\le n}\lambda_i(t)&=c_n t^{n^2}(1+O(t^2\ell)),&
+ \lambda_{n+1}(t)&=a t^m\ell(1+O(1/\ell)),\label{prod}\\
+ Z_t&=t^{-m}\sum_{i>n+1}\lambda_i(t)Y_i\ \Rightarrow\ Z_B,&
+ \sup_{0<t<t_0}\E Z_t&<\infty .\label{zt}
+\end{align}
+Indeed the compressions to degrees below $n$ and below $n+1$ have
+smallest eigenvalues bounded below by constant multiples of
+$t^{2n-1}$ and $t^m\ell$, respectively. Their trace deficits are
+$O(t^m\ell)$ and $O(t^m)$. By interlacing, the sum of the discrepancies
+between the leading eigenvalues and the compressed ones is at most
+the trace deficit. Dividing by the compressed minimum bounds the
+error in the logarithm of their product. The second compressed
+determinant uses the square of the $O(\ell^{-1/2})$ cross term in its
+Schur complement. This proves \eqref{prod} and the expectation bound.
+At $s=y/t^m$ with fixed $y>0$, divide $D$ by
+$s^{n+1}t^{(n+1)^2}\ell$. Scaling the first $n+1$ rows and columns
+as in the proof of \eqref{bound} gives limit
+$c_n a\det(I+yB)$. Cancelling the first $n+1$ eigenvalue factors
+by \eqref{prod} yields convergence of the Laplace transform of $Z_t$.
+
+\subsection{Proof away from the last critical order}
+For $p\le p_0$, use \eqref{blocks} and \eqref{ibound} in the proof
+of Theorem~\ref{th:frac}. The boundary in $u$ for the next mode at
+$p=p_0$ is $1/m$, since at $t=s^{-u}$ the extra $\ell$ does not
+affect the limit for $u\ne1/m$. For $p>p_0$ change variables to
+$y=st^m$ and set $J=D(s,t)/(s^nt^{n^2})$. Then
+\[
+ F_p(s)=\frac{p}{m}s^{-\alpha n-b}
+       \int_0^{sT^m} y^{b-1}J^{-\alpha}\dd y .
+\]
+For $0<b<\alpha$ take $w=Sy$ fixed. Equations \eqref{prod}--\eqref{zt}
+give $J\to c_n(1+A_0 w)$. For $b>\alpha$ take $y$ fixed, so
+$J/S\to c_n A_0 y\det(I+yB)$. To justify both limits restrict first
+to $y\le s^{1/2}$, where $\ell\ge S/(2m)$. Then \eqref{ibound}
+bounds the respective rescaled integrands by constants times
+$w^{b-1}(1+w)^{-\alpha}$ and
+$y^{b-\alpha-1}(1+y)^{-j\alpha}$. For $y>s^{1/2}$ with $t<t_j$
+choose $j$ arbitrarily large in \eqref{ibound}, and use \eqref{large}
+for $t\ge t_j$. These tails are negligible even after any fixed power
+of $S$. This proves \eqref{ilow} and \eqref{ihigh}.
+
+\subsection{Joint proof at and near the endpoint}
+Use $y=\rho t^m$, $\kappa=A_0 S$, $z=\kappa y$. Initially multiply
+$M_p$ in \eqref{normmom} by $\Gamma(1+\beta)$ in place of
+$\Gamma(1+\beta+r)$. The two normalized integrals now have measure
+$y^{r-1}\dd y$ and respective kernels
+\begin{align*}
+ K_F(y)&=(c_n\rho^nt^{n^2}z)^\alpha L(\rho,t),\\
+ K_M(y)&=\Gamma(1+\beta)(c_n\rho^nt^{n^2}z)^\alpha
+                       \PP(I_t<1/\rho),
+\end{align*}
+extended by zero past the window. We show that the integrals equal
+\begin{equation}\label{split}
+ \int_0^1 k(\kappa y)y^{r-1}\dd y+
+ \int_0^\infty [q(y)-\one_{\{y<1\}}] y^{r-1}\dd y+o(1)
+\end{equation}
+uniformly on the indicated compact sets. The functions are
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+ & $k(z)$ & $q(y)$\\
+\midrule
+$F$ & $(z/(1+z))^\alpha$ & $\E e^{-yZ_B}$\\[2pt]
+$M$ & $\E e^{-V/z}$ & $\E (1-yZ_B)_+^\beta$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $V\sim\mathrm{Beta}(\alpha,1+n\alpha)$ is independent.
+Write $r_-$ for the lower endpoint of the compact interval. Choose
+$D_1>1$ with $D_1(\alpha+r_-)>\alpha$. On $y<S^{-D_1}$ both kernels
+and $k(z)$ are $O(z^\alpha)$ by \eqref{ibound}, the exponential
+probability bound and the beta density. Thus this part costs $o(1)$.
+For $y>1$ the tail bounds from the preceding subsection apply to both
+kernels, uniformly in $r$. For each fixed $y>0$ their limits are
+$q(y)$ as shown next.
+
+On $S^{-D_1}\le y\le1$ the first $n$ scaled eigenvalues $\rho\lambda_i$
+grow at least exponentially in $S$ up to powers of $S$, and
+$\rho\lambda_{n+1}=z(1+O(\log S/S))$. Factoring their contributions
+gives
+\begin{align}
+ K_F(y)&= k_F(z)\E e^{-yZ_t} + O(\epsilon_S\min(1,z^\alpha)),\nonumber\\
+ K_M(y)&=\E\big[w^\beta k_M(z/w)\big]+O(\epsilon_S\min(1,z^\alpha)),
+ \quad w=(1-yZ_t)_+,\quad \epsilon_S=(\log S)/S .\label{core}
+\end{align}
+The term at $w=0$ is zero. For the second line condition on $Z_t$ and
+integrate the first $n+1$ gamma coordinates, scaled by
+$\rho\lambda_i$, over the simplex with sum at most $w$. With all
+exponential factors suppressed the integral is
+$w^\beta\prod_{i\le n+1}(\rho\lambda_i)^{-\alpha}/\Gamma(1+\beta)$.
+Restoring the last exponential gives the beta average because the
+slack coordinate has Dirichlet parameter one. The other exponentials
+differ uniformly from one by exponentially small errors. The bound
+$k_M(z)+|zk_M'(z)|\le C'\min(1,z^\alpha)$ follows by integration
+of the beta density. Since $\beta\ge\alpha$ it also controls the
+change from $\rho\lambda_{n+1}$ to $z$ after multiplication by
+$w^\beta$. This proves \eqref{core}. The same argument for fixed
+$y>1$ and \eqref{zt} give the stated pointwise limits.
+
+The integrated errors in \eqref{core} are at most of order
+$S^{\max(0,-r_-)-1}\log^2 S=o(1)$. After subtracting $k(z)$ the
+remaining main terms are bounded in absolute value by $C'y$ on
+$y\le1$. Indeed $\sup_t\E Z_t<\infty$. For the second kernel use
+the bounded logarithmic derivative in the sense $|zk_M'(z)|\le C'$
+on $w\ge1/2$ and Markov's inequality on the remaining event.
+Since $r_->-1$, dominated convergence with the two endpoint powers
+as envelopes proves \eqref{split}. No convergence rate for $Z_t$ has
+been assumed.
+
+For explicit evaluation write $k(z)=\PP(U_l\le z)$ and
+$q(y)=\PP(U_h>y)$. In the first row $U_l$ is the ratio of independent
+unit-rate gamma variables of shapes $\alpha,1$ and $U_h=E/Z_B$
+with $E$ unit exponential. In the second row $U_l=V/E$ and
+$U_h=V'/Z_B$ with $V'\sim\mathrm{Beta}(1,\beta)$. Use independent
+factors in each ratio. Since $\PP(U_l>u)=O(1/u)$, the two integrals
+in \eqref{split} equal, respectively,
+\[
+ \frac{1-\kappa^{-r}\E U_l^r}{r}+O(1/\kappa),\qquad
+ \frac{\E U_h^r-1}{r}.
+\]
+This follows by integrating the indicator functions first. The error
+is bounded by $\int_1^\infty\PP(U_l>\kappa y)y^{r-1}\dd y$, uniformly
+on the compact set. The quotients extend continuously to zero by
+integrability of logarithms. Evaluating the gamma and beta moments
+gives \eqref{mellin} for the first row. The second row has the same
+two terms times $\Gamma(1+\beta)/\Gamma(1+\beta+r)$, which is exactly
+removed in \eqref{normmom}. At $r=0$ the simple poles cancel and yield
+$\log S+\cst$. Both $A_0$ and $Z_B$ scale linearly with $C$,
+so its logarithm cancels as well. This completes both proofs.
+\hfill$\square$
+
+\begin{corollary}[Windows contributing to the critical moment]
+Let $W$ be $W_s$ or $\tau_x$, using the corresponding $\rho$. Under
+the probability measure with density $W^{p_*}/\E W^{p_*}$,
+\[
+ -\frac{\log(\rho W^m)}{\log\log\rho}\ \Rightarrow\
+ \mathrm{Uniform}[0,1] .
+\]
+\end{corollary}
+\begin{proof}
+For $r=\delta/\log S$ with bounded real $\delta$, \eqref{mellin}
+divided by $\log S$ tends to $\Phi(\delta)=\int_0^1 e^{-\delta u}\dd u$.
+The Laplace transform of the displayed variable under this weighting
+is $\rho^r\E W^{p_*+mr}/\E W^{p_*}$, which has just this limit for
+both signs of $\delta$. Convergence of moment generating functions
+near zero suffices.
+\end{proof}
+Thus the critical moment samples a whole logarithmic interval of
+window lengths. This statement concerns power-weighted paths. The
+unweighted first arrival need not occupy that interval. Analogous
+splitting of critical moment integrals occurs in two-scale models of
+anomalous diffusion \cite{vollmer}.

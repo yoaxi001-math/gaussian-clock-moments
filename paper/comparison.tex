@@ -1,0 +1,267 @@
+\section{Order reversals under a strict covariance inequality}\label{sec:cross}
+For fixed finite $T$, the moments divided by $T^p$ are the Laplace
+transform and the distribution function of $I_V$, respectively, with
+$V$ independent and $\PP(V\le t)=(t/T)^p$ on the window. The mixing
+over $t$ matters. Small-deviation estimates for a fixed interval
+\cite{lifshits} need not be uniform on the intervals contributing to
+these moments. Multiple crossings are possible even for finite gamma
+sums. For example, the weights $(.70,.16,.14)$ and $(.55,.44,.01)$
+give exponential sums with equal means. The larger product of weights
+in the first vector gives a smaller distribution function near zero
+by simplex integration, and its larger maximum gives a smaller one
+near infinity. Equal means force the opposite inequality somewhere
+in between. The question here is which sign survives continuous
+mixing when two leading moment equivalents coincide.
+
+Use subscripts $G$ and $M$ for two fields. Assume $G$ satisfies
+Theorem~\ref{th:smooth} with $N\ge3$ and, in common time units,
+\begin{align}
+ R_G(h)&=1-c h^2+O(h^4),\qquad c>0,\nonumber\\
+ R_M(h)&=1-c h^2+C|h|^{m-1}+o(|h|^{m-1}),\qquad C>0,\quad 3<m<5,\label{pair}\\
+ 0&\le R_G(h)<R_M(h)\qquad (0<|h|\le T).\label{ordered}
+\end{align}
+The expansion gives a finite second spectral moment by Fatou's
+lemma applied to $(1-\cos(h\omega))/h^2$. Write
+$\Delta F=F_{p,G}-F_{p,M}$ and $\Delta M=M_{p,G}-M_{p,M}$.
+Set
+\begin{equation}\label{pbar}
+ p_c=\frac{2\alpha(m+1)}{m-1}-m,\qquad
+ a_2=c_2=c/6,\qquad B=Q_2[C|u-v|^{m-1}]Q_2 .
+\end{equation}
+
+\begin{theorem}[Crossing criterion]\label{th:cross}
+Under \eqref{pair}--\eqref{ordered}, for every $p>0$ with $p>p_c$,
+$\Delta F$ is negative at small positive $s$ and positive at large $s$.
+The difference $\Delta M$ is positive at both ends of $0<x<\infty$
+and negative somewhere in between. Thus there are at least one and
+two sign changes, respectively. For $0<p<p_c$ the large-$s$ and
+small-$x$ signs are reversed. At $p=p_c>0$ the sign is not determined
+by \eqref{pair}--\eqref{ordered}, as shown in Theorem~\ref{th:resonance}.
+
+For $\max(0,4\alpha-m)<p<4\alpha$, the first nonzero differences satisfy
+\begin{align}
+ \Delta F(s)&\sim K s^{-\delta},\qquad
+ \Delta M(x)\sim K x^\delta/\Gamma(1+\delta),\qquad
+ \delta=2\alpha+(p-4\alpha)/m,\label{diff}\\
+ K&=p a_2^{-\alpha}\int_0^\infty
+ v^{p-1-4\alpha}\big[1-\det(I+v^mB)^{-\alpha}\big]\dd v>0 .\nonumber
+\end{align}
+The local differences require only \eqref{pair}.
+\end{theorem}
+
+\subsection{Spectral shifts and comparison of distribution functions}
+Write $\Delta_i=\lambda_{i,M}-\lambda_{i,G}$, reversing the order
+of subtraction for eigenvalues, and define
+\[
+ A=\frac{2C}{m(m+1)},\qquad b_{\rm tail}=\Tr B=\frac{2(m-3)}{m+3}A .
+\]
+Indeed the diagonal of $C|u-v|^{m-1}$ vanishes and its integrals
+against $P_i(u)P_i(v)$ for $i=0,1$ are $A$ and
+$-3(m-1)A/(m+3)$, respectively, by elementary integration. Hence
+the trace of the projected kernel is as stated. For either spectrum
+$\lambda_1\sim t$, $\lambda_2\sim a_2 t^3$, and
+\begin{equation}\label{shifts}
+ t^{-m}\left(\Delta_1,\Delta_2,\sum_{i\ge3}\Delta_i\right)
+ \longrightarrow (A,-A-b_{\rm tail},b_{\rm tail}),\qquad
+ \sum_i|\Delta_i|=O(t^m).
+\end{equation}
+To verify this, split into even and odd functions about $1/2$. In
+the even block the constant direction has diagonal $t+O(t^3)$,
+off-diagonal column $O(t^3)$ in norm and complementary block
+$O(t^m)$ by projection. The error in its leading eigenvalue relative
+to its diagonal, in absolute units, is $O(t^6/t)$ by the Schur
+complement. In the odd block the quadratic kernel acts only along
+$P_1$. The first diagonal is $a_2t^3+O(t^m)$, and the off-diagonal
+column and complementary block are $O(t^m)$. The eigenvalue error
+is $O(t^{2m-3})$. Both errors are $o(t^m)$. The two tails have sums
+bounded by the traces on $\rg Q_2$, of order $O(t^5)$ for $G$ and
+$O(t^m)$ for $M$. The common trace $t$ gives \eqref{shifts}.
+In particular the largest eigenvalue and the sum of the first two
+move in opposite directions. Standard gamma-sum comparisons under
+majorization \cite{yu,roosta} do not cover these spectra.
+
+Let $\lambda_i(z)=\lambda_{i,G}+z\Delta_i$,
+$J_z=\sum_i\lambda_i(z)Y_i$ and $E$ be an independent unit
+exponential. Denote a probability density by $f$ with the random
+variable in the subscript. For
+$\Delta P=\PP_G(I_t<x)-\PP_M(I_t<x)$, gamma differentiation gives
+\begin{equation}\label{der}
+ \Delta P=\alpha\int_0^1\sum_i\Delta_i f_{J_z+\lambda_i(z)E}(x)\dd z .
+\end{equation}
+In finite dimension, differentiate the distribution of $\lambda Y_i$
+conditional on the other summands. The identity
+$w f_{Y_i}(w)=\alpha f_{Y_i+E}(w)$ gives the integrand, as in gamma
+weight perturbations \cite{yu}. Integrate first in the open segment
+and pass to the endpoints by continuity. To pass to infinite sums,
+the two leading terms have convolution density at $0<u\le x$ at most
+$x^{2\alpha-1}(\lambda_1\lambda_2)^{-\alpha}/\Gamma(2\alpha)$,
+by dropping the exponentials and using $2\alpha\ge1$. This bound
+survives every further convolution with nonnegative variables. For
+each fixed $i$ the remaining random shifts converge almost surely.
+A possible density jump at zero for $2\alpha=1$ does not matter,
+since the shift has no atom at $x>0$. Absolute summability then
+justifies the sum and integral. Continuity and strict positivity
+of the leading two eigenvalues away from zero extend the bounds
+to $0<t\le T$. In particular
+\begin{align}
+ |\Delta P|&\le C_T x^{2\alpha-1}t^{m-4\alpha},\label{dbd}\\
+ |\Delta P|&\le C_T\min\{t^{m-1},x^{\alpha-1}t^{m-\alpha}\}
+                              \quad(\alpha\ge1).\label{dbd1}
+\end{align}
+The second line uses only the density of the largest mode, bounded
+by $C_T/t$ and by $C_T x^{\alpha-1}/t^\alpha$ on this range.
+
+\subsection{The cancellation interval}
+For $p\ge4\alpha$ the signs at high flux and low threshold follow
+directly from Theorems~\ref{th:smooth} and \ref{th:frac}.
+At equality, the critical coefficient for $M$ relative to $G$ is
+$(1/3-1/m)/(1/3-1/5)<1$. Above equality the exponent for $M$
+increases with slope $1/m$, while that for $G$ has slope at most $1/5$.
+
+Now assume $\max(0,4\alpha-m)<p<4\alpha$. Set $t=x^{1/m}v$.
+The sum of the modes beyond the first two, divided by $t^m$,
+converges in distribution to $Z_B$ for $M$ and to zero for $G$.
+Here $Z_B=\sum_i\lambda_i(B)Y_i$ uses the operator in \eqref{pbar}. For $M$ this follows by dividing the determinant limit in
+Theorem~\ref{th:frac} by the first two factors using \eqref{shifts}.
+For $G$ the trace bound suffices. At fixed $v>0$ both leading
+eigenvalues are large compared with $x$. Integrating their densities
+over the remaining simplex therefore gives
+\[
+ x^{-2\alpha+4\alpha/m}\PP(I_t<x)\ \longrightarrow\
+ \frac{(a_2v^4)^{-\alpha}}{\Gamma(1+2\alpha)}
+      \E(1-v^m Z)_+^{2\alpha},
+\]
+with $Z=Z_B$ or zero. The normalized difference is bounded by
+$C_T v^{-4\alpha}\min(1,v^m)$ using \eqref{dbd} and the separate
+simplex upper bounds. With weight $v^{p-1}$ this is integrable
+precisely in the indicated range of positive orders. This proves
+that $\Delta M/x^\delta$ has a strictly positive limit. To obtain
+$K$, apply $\Delta F(s)=\int_0^\infty e^{-u}\Delta M(u/s)\dd u$.
+In the limiting integral substitute $w=u^{-1/m}v$,
+where $w$ denotes the original rescaled window variable. Integrating
+$e^{-u}\E[u^{2\alpha}-(u-v^m Z_B)_+^{2\alpha}]$ over $u$ gives
+$\Gamma(1+2\alpha)(1-h(v^m))$, with $h(y)=\E e^{-yZ_B}$ here.
+This yields \eqref{diff}. No Tauberian inference for signed measures
+is used.
+
+\subsection{Lower orders and the boundary of the sign criterion}
+For completeness, when $4\alpha-m>0$ one has $\alpha\ge1$.
+Write $k=(p+m-\alpha)/3$. For positive orders in the following
+ranges the limits of $\Delta F/(s^{-\delta}\ell(s))$ and
+$\Delta M/(x^\delta\ell(1/x))$ are $K$ and $K/\Gamma(1+\delta)$,
+respectively.
+\begin{center}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Order & $\delta$ & $\ell(s)$ & $K$\\
+\midrule
+$p=4\alpha-m$ & $2\alpha-1$ & $\log s$ &
+ $p\alpha a_2^{-\alpha}b_{\rm tail}(1/3-1/m)$\\[2pt]
+$0<k<\alpha$ & $\alpha-1+k$ & $1$ &
+ $\frac p3 a_2^{-k}\Beta(k,\alpha-k)[b_{\rm tail}k-A(\alpha-k)]$\\[2pt]
+$p=\alpha-m$ & $\alpha-1$ & $\log s$ & $-2p\alpha A/3$\\[2pt]
+$p<\alpha-m$ & $p+m-1$ & $1$ &
+ $-p\alpha A\Beta(p+m+1,\alpha-p-m)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here is a derivation of all four rows. Write $f_i$ for the density
+in \eqref{der}. All estimates below are uniform in $z$ and, for
+tail indices, uniform in $i$ because the total tail weight is $O(t^m)$.
+
+\paragraph{The interval $0<k<\alpha$.}
+Take $t=x^{1/3}v$. Then $\lambda_1/x\to\infty$,
+$\lambda_2/x\to a_2v^3$ and the tail divided by $x$ tends to zero
+in mean. Convolving the first density with the rest gives, for
+$i=1$, $i=2$ and $i\ge3$, respectively,
+\[
+ \frac{f_i(x)}{x^{\alpha-1}t^{-\alpha}}\to 0,\ H_1(v),\ H_0(v),
+ \qquad
+ H_j(v)=\frac{\E(1-a_2v^3 W_{\alpha+j})_+^{\alpha-1}}{\Gamma(\alpha)},
+\]
+where $W_\eta$ has gamma shape $\eta$ and unit rate. At $\alpha=1$
+the zeroth power of the positive part denotes a strict indicator,
+whose boundary has probability zero. An extra exponential in mode
+one suppresses the density by $O(x/\lambda_1)$. Equations
+\eqref{dbd}--\eqref{dbd1} supply the integrable bound proportional
+to $v^{p-1}\min(v^{m-\alpha},v^{m-4\alpha})$ after rescaling.
+By \eqref{shifts} the threshold limit is
+$p\alpha\int_0^\infty v^{3k-1}[b_{\rm tail}H_0-(A+b_{\rm tail})H_1]\dd v$.
+The substitution $u=a_2v^3W_{\alpha+j}$ gives
+\[
+ \int_0^\infty v^{3k-1}H_j(v)\dd v=
+ \frac{a_2^{-k}\Beta(k,\alpha)\Gamma(\alpha+j-k)}
+      {3\Gamma(\alpha)\Gamma(\alpha+j)} .
+\]
+Substitution gives the second row after division by $\Gamma(1+\delta)$.
+
+\paragraph{The two logarithmic boundaries.}
+Use $t=x^u$, so the integration measure is $\log(1/x)\dd u$
+with reversed endpoints. At $p=4\alpha-m$ and $1/m<u<1/3$
+the leading two eigenvalues dominate $x$ and the tail is negligible
+relative to $x$. Dropping the exponentials in the convolution of
+the first two densities gives
+$f_i/(x^{2\alpha-1}t^{-4\alpha})\to a_2^{-\alpha}/\Gamma(2\alpha)$
+for $i\ge3$ and zero for $i=1,2$ due to the extra large mode.
+For $u<1/m$ the separate two-mode probability bounds give
+$t^p|\Delta P|/x^{2\alpha-1}\le C_T xt^{-m}$. For $u>1/3$
+use \eqref{dbd1} to bound it by $C_T(t^3/x)^\alpha$.
+These bounds decay exponentially outside the interval for $x\le e^{-1}$.
+Inside, \eqref{dbd} suffices. This proves the first row.
+
+At $p=\alpha-m>0$ the surviving interval is $1/3<u<1$.
+Only the first eigenvalue dominates $x$. Now
+$f_i/(x^{\alpha-1}t^{-\alpha})\to1/\Gamma(\alpha)$ for $i\ge2$
+and zero for $i=1$. The sum of the shifts after the first is
+asymptotic to $-At^m$. The outside bounds on
+$t^p|\Delta P|/x^{\alpha-1}$ are $C_T(x/t^3)^\alpha$ on the
+left and $C_T(t/x)^{\alpha-1}$ on the right by
+\eqref{dbd}--\eqref{dbd1}. The interval length gives the factor
+$2/3$ in the third row.
+
+\paragraph{The lowest interval.}
+For $p<\alpha-m$ put $t=xv$. With $g_\alpha$ the gamma density,
+$t f_1(x)\to g_{\alpha+1}(1/v)$ and $t f_i(x)\to g_\alpha(1/v)$
+for $i\ge2$. Thus $t^{1-m}\Delta P\to
+A g_\alpha(1/v)(1/v-\alpha)$. The bound
+$C_Tv^{p-1}\min(v^{m-1},v^{m-\alpha})$ is integrable by assumption.
+Integration gives $-p(p+m)A\Gamma(\alpha-p-m)/\Gamma(\alpha)$
+for the threshold limit. In each row the forward exponential average
+multiplies that limit by $\Gamma(1+\delta)$, including when it
+vanishes. Indeed $e^{-u}u^\delta(1+|\log u|)$ controls the normalized
+small-argument integrand and the remaining tail is exponentially
+small since $T$ is finite. The sign in the second row changes when
+$k=\alpha A/(A+b_{\rm tail})$, which is exactly $p=p_c$.
+
+\subsection{Completing the crossing argument}
+At small flux, uniformly over this bounded window,
+\[
+ L(s,t)=1-\alpha st+
+ \tfrac12s^2(\alpha^2 t^2+\alpha\Tr K_t^2)+O_T(s^3).
+\]
+The trace of the square is the integral of the squared kernel, so
+\eqref{ordered} gives $\Delta F<0$ for small positive $s$.
+Moreover all integer moments of $I_t$ of order at least two are
+strictly larger for $M$, by Wick expansion into nonnegative products
+with at least one strictly increasing pairing. The same is true of
+count factorial moments. Factorial moment and void comparisons
+are distinct questions in point process theory \cite{cluster,lee}.
+
+At the other end, replacing a top eigenfunction of $G$ by its
+absolute value in the Rayleigh quotient gives
+$\lambda_{1,M}(T)>\lambda_{1,G}(T)$. Choose $t_0<T$ close enough
+to $T$ and $q$ with
+$1/\lambda_{1,M}(t_0)<q<1/\lambda_{1,G}(T)$. Then
+$T^p-M_{p,G}(x)\le T^p \E_G e^{qI_T}e^{-qx}$, with a finite
+gamma product. For $M$, restricting to $[t_0,T]$ and using only the
+largest mode at $t_0$ gives a lower bound proportional to
+$x^{\alpha-1}e^{-x/\lambda_{1,M}(t_0)}$ for large $x$. Thus
+$\Delta M>0$ at large $x$. Finally, for both models,
+\[
+ \int_0^\infty[T^p-M_p(x)]\dd x
+ =p\int_0^T t^{p-1}\E I_t\dd t=\frac{\alpha p T^{p+1}}{p+1}.
+\]
+Hence $\int\Delta M=0$. For $p>p_c$ both ends are positive, so
+there is a negative intermediate value. Continuity completes the
+proof of Theorem~\ref{th:cross}. \hfill$\square$

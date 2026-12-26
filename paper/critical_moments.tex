@@ -1,0 +1,235 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=27mm,right=27mm,top=25mm,bottom=26mm,headheight=14pt,headsep=9mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,xcolor,fancyhdr}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=sea,urlcolor=sea]{hyperref}
+\definecolor{ink}{HTML}{163449}
+\definecolor{sea}{HTML}{006D68}
+\hypersetup{pdftitle={Critical moments and order reversals for clocks driven by squared Gaussian fields},pdfauthor={},pdfsubject={Mathematical physics and applied probability}}
+\setlength\parindent{1.25em}
+\setlength\parskip{1.8pt}
+\setlength\emergencystretch{1.9em}
+\setlength\abovedisplayskip{8pt plus 2pt minus 2pt}
+\setlength\belowdisplayskip{8pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{14pt plus 2pt minus 2pt}
+\setlength{\intextsep}{13pt}
+\renewcommand{\baselinestretch}{1.025}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Squared Gaussian fields}}
+\fancyhead[R]{\small\color{ink}Critical moments and order reversals}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\Beta}{\mathrm{B}}
+\newcommand{\B}{\mathrm{B}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\D}{\mathcal D}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\rg}{\operatorname{ran}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\gamE}{\gamma_{\mathrm E}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\cst}{\mathcal C}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\texttt{doi:#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\texttt{arXiv:#1}}}
+\numberwithin{equation}{section}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}Critical moments and order reversals for\\[4pt]
+clocks driven by squared Gaussian fields\par}
+\vspace{9pt}
+{\small\color{sea}\textsc{Research manuscript}\quad $\cdot$\quad Revised anonymous draft}
+\end{center}
+\vspace{3pt}
+\begin{abstract}
+The time needed to accumulate a small amount of random intensity can be
+set by rare paths on which several derivatives of a Gaussian field are
+simultaneously small. We compute the leading asymptotics of all finite
+positive moments of this time and of the first arrival time of the associated
+Cox process at high flux. For $d$ independent copies of a smooth stationary
+field, the critical orders are $dk^2/2$, up to a cutoff set by spectral
+rank. A fractional covariance remainder terminates this sequence. An
+integer smoothness index with a logarithmic remainder produces a different
+endpoint, with a factor $(\log s)^{-d/2}\log\log s$ at flux $s$. We obtain
+the same next constant for both normalized clocks and an expansion
+uniform in the moment order across this endpoint. We also
+construct strictly ordered covariance functions for which the first-arrival
+moments reverse order and the inverse-clock moments change order at least
+twice. With matched quadratic curvature, the first nonzero difference
+can change sign with the moment order. At the cancellation order,
+we classify all eventual crossing counts per log period when the next
+covariance term has harmonics $k$ through $J$ and the limiting profiles
+have only simple zeros. The flux and threshold counts are exactly
+$(2r,2n)$ with $k\le r\le n\le J$. Every pair is realized under
+strict covariance ordering.
+At the first nonlinear tail scale a negative offset can suppress the
+reversals, as illustrated by a Mat\'ern covariance.
+\end{abstract}
+\noindent{\small\textbf{Keywords}\quad Gaussian quadratic functionals, inverse additive functionals,
+Cox processes, photon counting, Fredholm determinants, regular variation.}
+\section{Introduction}
+A detector is opened at a time independent of a fluctuating field.
+At high mean flux, most first arrivals occur almost immediately. The
+longest waits preferentially sample weak fields. If the field is smooth,
+a long wait can also require small derivatives. Which of these events
+controls a given moment, and how much of the local covariance does that
+moment resolve?
+
+This question occurs in classical thermal photodetection. Two independent
+real quadratures give the intensity of a circular complex Gaussian field.
+Classical calculations include exact count laws for Lorentzian and
+rectangular spectra \cite{bedard,mehta}, multiple intervals \cite{multi},
+pulse interval probabilities \cite{singh}, and the relation between
+waiting from an arbitrary origin and waiting from a detection
+\cite{morales}. A second interpretation is a reaction with a fluctuating
+quadratic hazard \cite{sebastian}. In these applications the short-time
+void probability at a fixed flux and the long-time exponential decay rate
+are useful but neither controls the entire high-flux moment integral.
+We keep both flux and window length in the analysis.
+
+Inverse statistics of smooth signals already exhibit a change of moment
+scaling when neighborhoods of stationary points contribute appreciably
+\cite{biferale}. In the present problem the cumulative signal is monotone.
+Its derivative is a sum of squares. Near-zero values matter even when no
+component vector vanishes exactly. On the operator side, flat kernel
+matrices have eigenvalues grouped by polynomial degree \cite{bu}. In a
+scaled determinantal ensemble, adjacent degrees can contribute at the
+same order \cite{dpp}. For integer Mat\'ern smoothness the logarithmic
+and nonlogarithmic matrix scales have also been separated, in work on
+Gaussian process priors and regression \cite{mure,gp}. We use the
+corresponding scales for integral operators on shrinking intervals.
+The observable here integrates a negative power of the Fredholm
+determinant over all window lengths.
+
+Our first result gives a moment law, including coefficients and rank
+effects, for three classes of stationary covariance. There are two
+different sources of logarithms. Neighboring polynomial modes yield
+a $\log s$ factor at a critical order. At an integer regularity
+boundary a polynomial mode and an infinite-dimensional remainder differ
+only by a logarithm, yielding a $\log\log s$ factor. Theorem~\ref{th:int}
+gives a two-term expansion at this boundary. Our second result compares
+two fields with the same local quadratic coefficient. The leading
+equivalents agree on a whole interval of moment orders. We compute the
+first nonzero difference except at a possible cancellation order.
+At that order Theorem~\ref{th:resonance} classifies the crossing counts
+of the two clocks in a prescribed finite band of logarithmic frequencies.
+The lower frequency and the highest degree impose different constraints.
+Their simultaneous sharpness requires that the short-window spectral
+response preserve every requested harmonic. We prove this property,
+control the zeros by differentiating the signed transform, and realize
+the profiles with globally ordered positive Gaussian scale mixtures.
+Theorem~\ref{th:edge} identifies the first correction from the remaining
+eigenvalues when their nonlinear contribution reaches the same order.
+
+\section{The two clocks}\label{sec:clocks}
+Let $Z_1,\ldots,Z_d$ be independent copies of a centered stationary real
+Gaussian process $Z$ with continuous paths, unit variance and covariance
+$R(h)=\int_{\R}e^{ih\omega}\mu(\dd\omega)$. The symmetric probability
+measure $\mu$ has $N$ support points, with $N=\infty$ allowed. Count
+positive and negative frequencies separately. Time and intensity have
+been made dimensionless. Fix $0<T\le\infty$ and write
+\begin{equation}\label{def}
+ \alpha=d/2,\quad A(t)=\tfrac12\sum_{i=1}^dZ_i(t)^2,\quad
+ I_t=\int_0^t A(u)\dd u,\quad
+ \tau_x=T\wedge\inf\{t:I_t\ge x\}.
+\end{equation}
+Given the path, let arrivals have Poisson rate $sA(t)$ and let $W_s$ be
+the time to the first arrival, capped at $T$. Thus a window with no event
+contributes $T^p$ to the $p$th moment. We write
+$M_p(x)=\E\tau_x^p$ and $F_p(s)=\E W_s^p$ for fixed $p>0$.
+All large-$s$ and small-$x$ statements below are pointwise in $p$ and $T$ unless indicated otherwise.
+
+Let $K_t$ have kernel $R(u-v)$ on $L^2[0,t]$ and let
+$\lambda_i(t)$ be its eigenvalues in decreasing order. This positive
+covariance operator has trace $t$. Orthogonal expansion at each fixed
+$t$ gives
+\begin{equation}\label{det}
+\begin{aligned}
+ I_t&\overset{\rm law}=\sum_i\lambda_i(t)Y_i,\qquad
+ Y_i\ \text{independent}\ \mathrm{Gamma}(\alpha,1),\\
+ L(s,t)&=\E e^{-sI_t}=D(s,t)^{-\alpha},\quad D(s,t)=\det(I+sK_t).
+\end{aligned}
+\end{equation}
+Here the gamma distribution has unit rate. The representation need not
+couple different $t$. Almost surely $A>0$ for Lebesgue-almost every time,
+by Tonelli's theorem, and $I_t$ is strictly increasing. For an independent
+unit exponential variable $U$, $W_s$ has the law of $\tau_{U/s}$. Hence
+\begin{align}
+ M_p(x)&=p\int_0^T t^{p-1}\PP(I_t<x)\dd t,\nonumber\\
+ F_p(s)&=p\int_0^T t^{p-1}L(s,t)\dd t
+       =\E M_p(U/s)=\int_{[0,\infty)} e^{-sx}\dd M_p(x). \label{transfer}
+\end{align}
+The tail integrals and the exponential mixture identity hold in the extended nonnegative sense. We use the Stieltjes identity only in the finite regime of Lemma~\ref{lem:trans}, where continuity of the inverse and domination by a larger threshold imply continuity of $M_p$.
+
+\begin{lemma}[Long windows and transfer]\label{lem:trans}
+For $T=\infty$ both moments are finite at every positive argument exactly
+when $p<\alpha N$. In the finite regime, including every $p>0$ for finite
+$T$, if $\zeta>0$ and $\ell$ is positive and slowly varying at infinity, then
+\begin{equation}\label{taub}
+ F_p(s)\sim B_p s^{-\zeta}\ell(s)
+ \quad\Longrightarrow\quad
+ M_p(x)\sim\frac{B_p}{\Gamma(1+\zeta)}x^\zeta\ell(1/x)
+ \quad (B_p>0).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $D(s,t)=\sum_{j\ge0}s^j e_j(t)$ with $e_0=1$. The $e_j$ are
+elementary symmetric sums of the eigenvalues. Factoring the covariance
+through the Fourier map and expanding the Gram determinants gives
+\begin{equation}\label{large}
+ \frac{e_j(t)}{t^j}=\frac{1}{j!}
+ \int_{\R^j}\det\left[\int_0^1 e^{it(\omega_a-\omega_b)u}\dd u\right]_{a,b=1}^j
+ \prod_{a=1}^j\mu(\dd\omega_a).
+\end{equation}
+Indeed the Fourier map with kernel $e^{iu\omega}$ from $L^2(\mu)$ to
+$L^2[0,t]$ is Hilbert--Schmidt. Interchanging the two factors in its
+Gram operator preserves nonzero eigenvalues, and the Fredholm minors
+give \eqref{large}. The integrand lies between zero and one. It tends to
+the indicator of distinct frequencies as $t\to\infty$ and is strictly
+positive for distinct frequencies at any $t>0$ by linear independence.
+Consequently for $j\le N$ and $t\ge t_0>0$,
+$e_j(t)\ge c(t_0,j)t^j$. Thus $L(s,t)\le C(st)^{-\alpha j}$ and
+$\PP(I_t<x)\le e L(1/x,t)$. Choose $\alpha j>p$ for convergence.
+For finite rank and $p\ge\alpha N$, use $\lambda_i(t)\le t$ to obtain
+$L(s,t)\ge(1+st)^{-\alpha N}$ and
+$\PP(I_t<x)\ge\PP(\mathrm{Gamma}(\alpha N,1)<x/t)$.
+This also proves logarithmic divergence at equality. No mixing is needed.
+
+For the transfer, the probability measures
+$e^{-u}\dd M_p(u/s)/F_p(s)$ have Laplace transforms at $r\ge0$ converging
+to $(1+r)^{-\zeta}$. Weak convergence to a unit-rate gamma law and
+integration of $e^u\one_{[0,1]}(u)$ yield \eqref{taub}. This is the
+Laplace--Stieltjes form of Karamata's theorem \cite{bgt}. We use this
+argument only for positive measures.
+\end{proof}
+
+If timing starts at a typical event, write $V_s$ for the capped next
+interval and $\E^0$ for its event-conditioned expectation. Intensity
+bias at the origin and time reversal give
+$\PP^0(V_s>t)=\E[A(0)e^{-sI_t}]/\alpha=-\partial_t L(s,t)/(s\alpha)$
+for $t<T$. The derivative follows by integrating the pathwise derivative
+and using mean-square continuity. For $p>1$ and finite $T$,
+\begin{equation}\label{palm}
+ \E^0 V_s^p=\frac{p}{s\alpha}
+ \left(F_{p-1}(s)-T^{p-1}L(s,T)\right).
+\end{equation}
+This is the familiar waiting-time relation \cite{morales} with an
+explicit censoring term. For infinite rank and fixed finite $T$ the term
+decays faster than every power by \eqref{large}.
+\input{classification}
+\input{integer}
+\input{comparison}
+\input{border}
+\input{edge}
+\input{examples}
+\input{references}
+\end{document}
