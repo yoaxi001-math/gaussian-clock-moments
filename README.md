@@ -6,9 +6,9 @@
 
 **研究方向**　应用概率与数学物理。关键词包括平稳高斯过程、二次泛函、Cox 过程、反时钟、谱渐近、光子计数、Lean 4。
 
-**验证范围**　部分形式化。Lean 已检验临界幂次优化、变号推理、复系数抵消、零点稳定性、带条件的交叉次数约束、协方差构造中的积分引理和尾项的符号推理。谱渐近、二重对数展开以及所有允许次数的实现仍依赖书面证明。本文为公开研究稿，未经同行评审。
+**验证范围**　部分形式化。24 个模块通过 Lean 4.19 严格编译，127 个选定声明只依赖标准公理。Lean 已从标准正态边缘与路径条件推出平方场的若干性质，证明封顶首达时钟的矩转移、Gamma 级数的变换、带谱条件的长窗积分判据、二重对数积分、临界阶的极点抵消，以及从变阶展开到均匀分布的弱收敛。交叉计数中的频率上下界和偶性已证明，仍需验证从协方差得到的谱渐近、余项、Gamma 平滑减变性和全部计数对的实现。研究稿未经同行评审。
 
-[英文论文 PDF](paper/critical_moments.pdf) · [中文研究导读](docs/RESULTS.zh-CN.md) · [逐定理验证范围](docs/COVERAGE.md) · [Lean 计数定理](ClockCounts.lean) · [验证记录](docs/verification.txt) · [数学课题目录](https://github.com/yoaxi001-math/math-projects)
+[英文论文 PDF](paper/critical_moments.pdf) · [中文研究导读](docs/RESULTS.zh-CN.md) · [逐定理验证范围](docs/COVERAGE.md) · [带频率界的计数定理](SturmHurwitz.lean) · [验证记录](docs/verification.txt) · [数学课题目录](https://github.com/yoaxi001-math/math-projects)
 
 ## The two clocks
 
@@ -28,21 +28,23 @@ The [25-page draft](paper/critical_moments.pdf) is the source of the problem and
 
 ## What Lean checks
 
-The repository contains a **partial formalization**. In particular, [`eventual_band_counts`](ClockCounts.lean) requires convergence of the two profiles and their derivatives, as well as explicit Fourier and multiplicity hypotheses. Its proof combines a real-variable theorem on simple roots with a discrete argument. It does not construct the Gaussian processes.
+This is a **partial formalization**. The [theorem-by-theorem map](docs/COVERAGE.md) pairs the checked implications with the remaining mathematical work. The [Chinese notes](docs/LEAN.zh-CN.md) spell out the assumptions and proof strategies.
 
-| Module | Verified step |
-|---|---|
-| [CriticalOrders](CriticalOrders.lean) | Minimizers of the real exponent family, transition orders, critical plateau and terminal regimes |
-| [SignTransfer](SignTransfer.lean) | Transfer of a negative sign through averaging or a zero-area identity and existence of distinct roots under endpoint assumptions |
-| [Cancellation](Cancellation.lean) | Coefficient factorization and cancellation, nonvanishing given the right-half-plane hypothesis, and Matérn parameter identities |
-| [CrossingCounts](CrossingCounts.lean) | Multiplicity propagation, parity and necessary band bounds given the recurrence and variation inputs |
-| [RootStability](RootStability.lean) | Eventual equality of counts and simplicity of the perturbed roots under uniform convergence of functions and first derivatives |
-| [ClockCounts](ClockCounts.lean) | Simultaneous necessary counts on every sufficiently late period, conditional on profile data |
-| [Covariance](Covariance.lean) | Strict comparison and equality cases for a nonnegative mixing variable with mean one |
-| [MomentCorrection](MomentCorrection.lean) | Two compactly supported corrections that preserve mass and first moment for an integrable complex tail with integrable first moment |
-| [TailOffset](TailOffset.lean) | Negativity of the coefficient under explicit gamma recurrence, positivity and integrability hypotheses, and eventual suppression of a small oscillation |
+| Manuscript topic | Proof files | Result and hypotheses |
+|---|---|---|
+| Finite observation windows | [NormalFields](NormalFields.lean), [ClockIntegrals](ClockIntegrals.lean), [FirstPassage](FirstPassage.lean), [ExponentialClock](ExponentialClock.lean) | Normal marginals give the unit second moment and almost sure nonzero values at each fixed time. For regular paths, the capped hitting time and an independent exponential threshold yield the two moment identities under the prescribed sampling law. |
+| Spectral transform | [GammaProduct](GammaProduct.lean), [SpectralLaw](SpectralLaw.lean) | A nonnegative summable spectrum gives almost sure convergence of the Gamma series. Equality in law with that series gives the determinant transform. |
+| Long windows | [LongWindow](LongWindow.lean) | Under eigenvalue bounds, the finite-rank flux integral converges exactly for $p<\alpha N$ and diverges logarithmically at equality. A separate growth condition handles infinite rank. |
+| Critical orders | [CriticalOrders](CriticalOrders.lean) | Minimizers, transition orders, plateaus and terminal regimes of the candidate exponent family |
+| Integer endpoint | [LogEndpoint](LogEndpoint.lean), [MellinLimit](MellinLimit.lean) | Double logarithm and constant from a two-kernel decomposition. Cancellation of the Mellin poles at fixed scale under moment conditions. |
+| Critical window | [CriticalWindow](CriticalWindow.lean), [WindowLaw](WindowLaw.lean), [WeightedMeasure](WeightedMeasure.lean) | Given the specified moment expansions, the power-weighted pushforward is eventually a probability law converging weakly to the uniform distribution on $[0,1]$. |
+| Change of sign | [SignTransfer](SignTransfer.lean), [ClockIntegrals](ClockIntegrals.lean) | Zero area and continuity from the field assumptions. Existence of distinct roots conditional on signs at the ends and a negative flux difference somewhere. |
+| Cancellation and offset | [Cancellation](Cancellation.lean), [GammaFactors](GammaFactors.lean), [TailOffset](TailOffset.lean) | Actual Gamma and Beta factors, a negative tail coefficient given moment and parameter conditions, and suppression under a small oscillation bound |
+| Roots on late periods | [RootStability](RootStability.lean), [CrossingCounts](CrossingCounts.lean), [ClockCounts](ClockCounts.lean) | Stability of simple zeros and propagation of multiplicities under specified local recurrence and variation conditions |
+| Frequency bounds | [HarmonicBounds](HarmonicBounds.lean), [SturmHurwitz](SturmHurwitz.lean) | Distinct-root upper bound, parity for simple zeros, and the lower bound from vanishing low frequencies. `fourier_band_counts` combines these with profile convergence and the remaining recurrence and variation inputs. |
+| Realization ingredients | [Covariance](Covariance.lean), [MomentCorrection](MomentCorrection.lean) | Strict comparison for mixtures, and two corrections preserving mass and first moment |
 
-See the [coverage map](docs/COVERAGE.md) and [exact hypotheses in Chinese](docs/LEAN.zh-CN.md). The general clock asymptotics, the two-term logarithmic expansion, and the realization direction of the crossing theorem remain outside the formal development.
+The main gaps are the spectral representation of the field, the uniform asymptotics and inversion, the Gamma smoothing argument controlling sign changes, and the construction of all allowed crossing pairs. The written draft is the reference for those arguments.
 
 ## Reproduce the checks / 复验
 

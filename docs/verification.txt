@@ -40,6 +40,10 @@ CrossingCounts.lean  2894497c2332bdeff4098055c3452f86e6097735d6144abc1714e3c5fa2
 RootStability.lean  211993d65fca7d70c75aa6ef839881b11bc15f2a1a444bedce4ea8070cad034a
   GaussianClocks.Stability.stable_zeros  [propext, Classical.choice, Quot.sound]
 
+ClockCounts.lean  5a854e758b9b9a768d781c29fee15a585a9926970ce565cd2a2732710053196e
+  GaussianClocks.Profile.transfer  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.eventual_band_counts  [propext, Classical.choice, Quot.sound]
+
 Covariance.lean  90f503000109501784f771c2c98ee474bf21cbabb94bcbd32001320aaebe6a0e
   GaussianClocks.Covariance.mixture_comparison  [propext, Classical.choice, Quot.sound]
   GaussianClocks.Covariance.strict_order  [propext, Classical.choice, Quot.sound]
@@ -53,8 +57,123 @@ TailOffset.lean  591d590b4d155a9928dc62c64b3b060652c0eceddff5b93a4c44ee0a3fb3974
   GaussianClocks.Tail.coefficient_negative  [propext, Classical.choice, Quot.sound]
   GaussianClocks.Tail.suppression  [propext, Classical.choice, Quot.sound]
 
-ClockCounts.lean  5a854e758b9b9a768d781c29fee15a585a9926970ce565cd2a2732710053196e
-  GaussianClocks.Profile.transfer  [propext, Classical.choice, Quot.sound]
-  GaussianClocks.eventual_band_counts  [propext, Classical.choice, Quot.sound]
+GammaFactors.lean  f25c6e84f9dad18fa92d3095e934817d22877daa0fc384a249b921f37787b031
+  GaussianClocks.Cancellation.beta_factor  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.Cancellation.beta_factor_nonzero  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.Cancellation.actual_harmonic_nonzero  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.Cancellation.mellin_factor  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.Tail.intermediate_moment  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.Tail.exponent_strip  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.Tail.actual_tail_negative  [propext, Classical.choice, Quot.sound]
 
-PASS   9 modules   38 named axiom reports
+MellinLimit.lean  99898dd4e5dde27b4ec89166a75079455e8f04f8d6ff5958885242852bb54f12
+  GaussianClocks.Mellin.regular_eq  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.Mellin.regular_deriv  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.Mellin.pole_limit  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.Mellin.log_bound  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.Mellin.moment_derivative  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.Mellin.endpoint_constant  [propext, Classical.choice, Quot.sound]
+
+ClockIntegrals.lean  ec0f7ea53de577ddd6a35016f31b7e0edae14fa72c72312841996866feeb7c68
+  GaussianClocks.ClockIntegrals.threshold_area  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.ClockIntegrals.flux_as_average  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.ClockIntegrals.window_zero_area  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.ClockIntegrals.window_atomless  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.ClockIntegrals.threshold_as_time_average  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.ClockIntegrals.flux_as_time_average  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.ClockIntegrals.field_crossings  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.ClockIntegrals.threshold_moment  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.ClockIntegrals.flux_moment  [propext, Classical.choice, Quot.sound]
+
+LogEndpoint.lean  daa084373b83c533ced702018a4117cbd9c2ba44ba223e4b68e7cb8c16372047
+  GaussianClocks.LogEndpoint.average_slice  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.LogEndpoint.low_identity  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.LogEndpoint.high_identity  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.LogEndpoint.low_limit  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.LogEndpoint.double_log  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.LogEndpoint.double_log_of_split  [propext, Classical.choice, Quot.sound]
+
+CriticalWindow.lean  3726a2e21dca563c85ff4ec70dbbbd08f0b85eb7239074885a40767e32a19471
+  GaussianClocks.CriticalWindow.phi_nonzero  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.CriticalWindow.inverse_moment_limit  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.CriticalWindow.remove_poles  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.CriticalWindow.leading_limit  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.CriticalWindow.window_ratio  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.CriticalWindow.clock_multipliers  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.CriticalWindow.weighted_ratio  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.CriticalWindow.weighted_transform_limit  [propext, Classical.choice, Quot.sound]
+
+HarmonicBounds.lean  6bcd921a3755c817765b696d54c6d9e623112a90c57012be78ba83402e239e3d
+  GaussianClocks.HarmonicBounds.profile_eq  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.HarmonicBounds.degree_bound  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.HarmonicBounds.eval_cleared  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.HarmonicBounds.point_inj  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.HarmonicBounds.roots_bound  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.HarmonicBounds.smooth_profile  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.HarmonicBounds.end_value  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.HarmonicBounds.even_of_simple  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.HarmonicBounds.makeProfile  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.HarmonicBounds.harmonic_band_counts  [propext, Classical.choice, Quot.sound]
+
+SturmHurwitz.lean  aa322c44d65f33ecafc6e1641bf0da555abcf52c18ddb05107b4f255061b42b7
+  GaussianClocks.HarmonicBounds.sturm_hurwitz  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.HarmonicBounds.fourier_band_counts  [propext, Classical.choice, Quot.sound]
+
+FirstPassage.lean  20acb901e3970297c32b39501794a45edfddf7296c9dc708ef92522d76942409
+  GaussianClocks.FirstPassage.first_spec  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.FirstPassage.clock_spec  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.FirstPassage.clock_moment  [propext, Classical.choice, Quot.sound]
+
+ExponentialClock.lean  9071afc274f7d5d3c8258d1b398875e57a1db1fdaf8f815c1c569d1e2ca78e50
+  GaussianClocks.ExponentialClock.path_survival  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.ExponentialClock.survival  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.ExponentialClock.arrival_moment  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.ExponentialClock.same_moment_of_survival  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.ExponentialClock.cox_threshold_average  [propext, Classical.choice, Quot.sound]
+
+GammaProduct.lean  1bb0c7dc4d7b2b633cd3bdc7656575b2b85f261f9a653cc10a93b452ac2ceea7
+  GaussianClocks.GammaProduct.spectral_product  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.GammaProduct.series_laplace  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.GammaProduct.gamma_laplace  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.GammaProduct.finite_laplace  [propext, Classical.choice, Quot.sound]
+
+SpectralLaw.lean  3c247e5799b4d5274e687c14c33da8557991b4416a51ead74c746d291b21ed0e
+  GaussianClocks.GammaProduct.gamma_mean  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.GammaProduct.spectral_summable  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.GammaProduct.laplace_of_spectral_law  [propext, Classical.choice, Quot.sound]
+
+LongWindow.lean  a2aea85ec109b0d10bd529f5344170a35fffde982dc9a9cb0ea8caeb8326f294
+  GaussianClocks.LongWindow.tail_iff  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.LongWindow.small_integrable  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.LongWindow.window_iff  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.LongWindow.determinant_bounds  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.LongWindow.inverse_bounds  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.LongWindow.finite_rank_iff  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.LongWindow.critical_log  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.LongWindow.finite_rank_critical_log  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.LongWindow.finite_rank_critical_diverges  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.LongWindow.infinite_rank_integrable  [propext, Classical.choice, Quot.sound]
+
+NormalFields.lean  bad43b6b3370b1a0abc7095f5a963b2a8fb03757fad411a0346efb0c8c46f042
+  GaussianClocks.ClockIntegrals.normal_second  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.ClockIntegrals.normal_nonzero  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.ClockIntegrals.regular_normal  [propext, Classical.choice, Quot.sound]
+
+WindowLaw.lean  383d2ae40d45445f35628e57c6afb101cdd37ebfc5e1df8feb834d53144c9b49
+  GaussianClocks.WindowLaw.growth  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.WindowLaw.tail_bound  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.WindowLaw.approximation  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.WindowLaw.weak_uniform  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.WindowLaw.weak_from_laplace  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.WindowLaw.weighted_law  [propext, Classical.choice, Quot.sound]
+
+WeightedMeasure.lean  91df2abfdb21253ca45841f4152570e7cde7ba53c6cce17415248b20e408dbe7
+  GaussianClocks.WeightedMeasure.Admissible.moment_pos  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.WeightedMeasure.law_probability  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.WeightedMeasure.law_integral  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.WeightedMeasure.law_transform  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.WeightedMeasure.transform_integrable  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.WeightedMeasure.weak_weighted_law  [propext, Classical.choice, Quot.sound]
+  GaussianClocks.WeightedMeasure.clock_limit  [propext, Classical.choice, Quot.sound]
+
+PASS   24 modules   127 named axiom reports

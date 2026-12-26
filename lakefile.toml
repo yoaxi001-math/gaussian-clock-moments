@@ -1,5 +1,5 @@
 name = "gaussian_clock_moments"
-version = "0.1.0"
+version = "0.2.0"
 defaultTargets = ["GaussianClocks"]
 
 [[require]]
@@ -9,4 +9,11 @@ rev = "v4.19.0"
 
 [[lean_lib]]
 name = "GaussianClocks"
-roots = ["CriticalOrders", "SignTransfer", "Cancellation", "CrossingCounts", "RootStability", "ClockCounts", "Covariance", "MomentCorrection", "TailOffset"]
+roots = [
+  "CriticalOrders", "SignTransfer", "Cancellation", "CrossingCounts",
+  "RootStability", "ClockCounts", "Covariance", "MomentCorrection", "TailOffset",
+  "GammaFactors", "MellinLimit", "ClockIntegrals", "LogEndpoint", "CriticalWindow",
+  "HarmonicBounds", "SturmHurwitz", "FirstPassage", "ExponentialClock",
+  "GammaProduct", "SpectralLaw", "LongWindow", "NormalFields",
+  "WindowLaw", "WeightedMeasure"
+]
